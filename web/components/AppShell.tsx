@@ -1,20 +1,19 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import FreePractice from "@/components/FreePractice";
+import FreeHub from "@/components/FreeHub";
 import { Plan, Questions, Welcome } from "@/components/Intro";
 import LearnHome from "@/components/LearnHome";
 import LessonView from "@/components/LessonView";
 import ProfileScreen from "@/components/ProfileScreen";
 import SituationView from "@/components/SituationView";
-import TextPractice from "@/components/TextPractice";
 import { loadHistory, saveHistory, type HistoryItem } from "@/lib/history";
 import { clearAll, EMPTY, loadProfile, saveProfile, type Profile } from "@/lib/profile";
 import type { LessonId } from "@/lib/skills";
 
 type View =
   | { name: "welcome" } | { name: "q"; step: number; edit: boolean } | { name: "plan" }
-  | { name: "home" } | { name: "sit"; id: string } | { name: "lesson"; id: LessonId } | { name: "text"; sel: number }
+  | { name: "home" } | { name: "sit"; id: string } | { name: "lesson"; id: LessonId }
   | { name: "free" } | { name: "profile" };
 
 const greetingNow = () => {
@@ -100,12 +99,11 @@ export default function AppShell() {
         {view.name === "home" && (
           <LearnHome p={p} history={history} greeting={greeting}
             onSituation={(id) => go({ name: "sit", id })} onLesson={(id) => go({ name: "lesson", id })}
-            onText={(sel) => go({ name: "text", sel })} onProfile={() => go({ name: "profile" })} />
+            onProfile={() => go({ name: "profile" })} />
         )}
         {view.name === "sit" && <SituationView id={view.id} p={p} history={history} onBack={() => go({ name: "home" })} onLesson={(id) => go({ name: "lesson", id })} onHistory={addHistory} />}
         {view.name === "lesson" && <LessonView id={view.id} p={p} onBack={() => go({ name: "home" })} onSituation={(id) => go({ name: "sit", id })} onHistory={addHistory} />}
-        {view.name === "text" && <TextPractice p={p} initial={view.sel} onBack={() => go({ name: "home" })} onHistory={addHistory} />}
-        {view.name === "free" && <FreePractice s={p} onHistory={addHistory} />}
+        {view.name === "free" && <FreeHub p={p} onHistory={addHistory} />}
         {view.name === "profile" && <ProfileScreen p={p} history={history} onChange={update} onEdit={(step) => go({ name: "q", step, edit: true })} onReset={reset} />}
       </main>
     </div>

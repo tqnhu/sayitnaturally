@@ -29,7 +29,7 @@ const MIN_ATTEMPTS = 2; // one attempt is too noisy to call a weakness
 /** Skills that the learner's attempts, across all history, show need work. Same thresholds as the meters. */
 export function measuredSkills(history: HistoryItem[]): { flags: Partial<Record<Skill, boolean>>; attempts: number } {
   const free = history.filter((h) => h.m);
-  const learn = history.filter((h) => h.mode === "Learn" && h.pct !== null);
+  const learn = history.filter((h) => h.pct !== null); // word scores from situations, lessons and practice texts
   const flags: Partial<Record<Skill, boolean>> = {};
   if (free.length >= MIN_ATTEMPTS) {
     const ms = free.map((h) => h.m!);

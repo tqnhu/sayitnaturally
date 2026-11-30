@@ -142,3 +142,6 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; padding-
 .prow { display: flex; justify-content: space-between; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--line); align-items: flex-start; } .prow:last-child { border-bottom: 0; } .prow div { min-width: 0; } .prow small { display: block; }
 .row.between { justify-content: space-between; flex-wrap: nowrap; }
 .tag { background: none; padding: 0; border-radius: 0; margin: 0; color: var(--brand); }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; background: var(--card); justify-self: start; max-width: 100%; }
+.seg button { border: 0; background: transparent; padding: 7px 16px; border-radius: 999px; cursor: pointer; color: var(--mute); }
+.seg button[aria-selected="true"] { background: var(--brand); color: var(--brand-ink); }

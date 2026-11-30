@@ -6,17 +6,16 @@ import Illustration from "@/components/Illustration";
 import ProgressCard from "@/components/ProgressCard";
 import { minutesToday, secondsToday, type HistoryItem } from "@/lib/history";
 import type { Profile } from "@/lib/profile";
-import { PRESETS } from "@/lib/presets";
 import { rankSituations } from "@/lib/situations";
 import { LESSON_FOR, measuredSkills, nextFix, SKILLS, told, type Skill } from "@/lib/skills";
 
 const FIX_TITLE: Record<string, string> = { key: "Lift the key word of each phrase", link: "Linking a final consonant to a vowel" };
 
 export default function LearnHome({
-  p, history, greeting, onSituation, onLesson, onText, onProfile,
+  p, history, greeting, onSituation, onLesson, onProfile,
 }: {
   p: Profile; history: HistoryItem[]; greeting: string;
-  onSituation: (id: string) => void; onLesson: (id: "link" | "key") => void; onText: (sel: number) => void; onProfile: () => void;
+  onSituation: (id: string) => void; onLesson: (id: "link" | "key") => void; onProfile: () => void;
 }) {
   const [skill, setSkill] = useState<Skill | "">("");
   const { flags, attempts } = measuredSkills(history);
@@ -83,15 +82,6 @@ export default function LearnHome({
               </span>
             </button>
           ))}
-        </div>
-      </div>
-
-      <div className="card">
-        <h2>Practice texts</h2>
-        <span className="small">Longer reads, marked up for stress and tone. Or paste your own.</span>
-        <div className="chips">
-          {PRESETS.map((x, i) => <button className="chip" key={x.id} onClick={() => onText(i)}>{x.name}</button>)}
-          <button className="chip" onClick={() => onText(-1)}>My own text</button>
         </div>
       </div>
 

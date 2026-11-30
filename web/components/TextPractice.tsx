@@ -14,11 +14,11 @@ const OWN = -1;
 
 /** Longer marked-up texts (the first version of SayIt), plus your own text marked up by Claude. */
 export default function TextPractice({
-  p, initial, onBack, onHistory,
+  p, onHistory,
 }: {
-  p: Profile; initial: number; onBack: () => void; onHistory: (h: HistoryItem) => void;
+  p: Profile; onHistory: (h: HistoryItem) => void;
 }) {
-  const [sel, setSel] = useState(initial);
+  const [sel, setSel] = useState(0);
   const [own, setOwn] = useState<Markup | null>(null);
   const [ownText, setOwnText] = useState("");
   const [marking, setMarking] = useState(false);
@@ -83,7 +83,7 @@ export default function TextPractice({
   }
 
   function toggleMic() {
-    sr.toggle(target, (r) => onHistory({ d: Date.now(), mode: "Learn", label, pct: r.score.pct, detail: `${r.wpm} wpm`, secs: Math.round(r.secs) }));
+    sr.toggle(target, (r) => onHistory({ d: Date.now(), mode: "Free", label, pct: r.score.pct, detail: `${r.wpm} wpm`, secs: Math.round(r.secs) }));
   }
 
   const run = sr.run;
@@ -98,7 +98,6 @@ export default function TextPractice({
 
   return (
     <div className="stack">
-      <button className="back" onClick={onBack}>{"←"} Learn</button>
       <div className="grid">
         <div className="col">
           <section className="card">

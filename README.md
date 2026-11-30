@@ -15,9 +15,10 @@ node tests/analysis_harness.js app/index.html my.wav       # run the app's analy
 Next.js app, phone first. A welcome and five short questions build a profile that is saved only on the device
 (`web/lib/profile.ts`); the profile configures everything else:
 - **Learn:** a personalised home (daily goal, what to fix next, situations for where you use English, skills with
-  dots for what your attempts show and what you said), one finished situation with chat-style lines, longer
-  marked-up practice texts, and two lessons of four minutes. Live scoring uses the browser's speech recognition.
-- **Free practice:** paste a text, record or upload audio, see prosody meters and a pitch line, get coaching.
+  dots for what your attempts show and what you said), one finished situation with chat-style lines, and two
+  lessons of four minutes. Live scoring uses the browser's speech recognition.
+- **Free practice:** record or upload your own reading (prosody meters, pitch line, coaching), or practise the
+  ready-made marked-up practice texts and your own text marked up by Claude.
 - **Profile:** change any answer, pick a voice, export or delete your data.
 Audio analysis runs in the browser. Claude mark-up and coaching go through `/api/markup` and `/api/coach` using the
 Vercel AI Gateway (no API key in code; set `AI_GATEWAY_API_KEY` locally), rate limited to 8 requests a minute and
