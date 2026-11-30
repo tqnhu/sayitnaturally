@@ -1,0 +1,51 @@
+import { parsePhrase, type Phrase } from "./markup.ts";
+import type { Skill } from "./skills.ts";
+import type { Use } from "./profile.ts";
+
+export type SceneKey = "meeting" | "lecture" | "cafe" | "standup" | "present" | "group" | "intro" | "client" | "smalltalk" | "help";
+export type Situation = { id: string; use: Use; title: string; scene: SceneKey; bg: string; skills: Skill[]; meta: string; available: boolean };
+
+// The first release has one finished situation; the others are shown so the plan is visible.
+export const SITUATIONS: Situation[] = [
+  { id: "disagree", use: "Work", title: "Disagree politely in a meeting", scene: "meeting", bg: "--s1", skills: ["Intonation", "Linking", "Stress and rhythm"], meta: "7 phrases · 5 min", available: true },
+  { id: "standup", use: "Work", title: "Give your stand-up update", scene: "standup", bg: "--s4", skills: ["Stress and rhythm", "Fluency"], meta: "6 phrases · 4 min", available: false },
+  { id: "open", use: "Work", title: "Open a presentation", scene: "present", bg: "--s6", skills: ["Stress and rhythm", "Fluency"], meta: "6 phrases · 5 min", available: false },
+  { id: "delay", use: "Work", title: "Explain a delay to a client", scene: "client", bg: "--s2", skills: ["Intonation", "Linking"], meta: "6 phrases · 5 min", available: false },
+  { id: "lecture", use: "Study", title: "Ask a question in a lecture", scene: "lecture", bg: "--s5", skills: ["Intonation", "Linking"], meta: "6 phrases · 4 min", available: false },
+  { id: "intro", use: "Study", title: "Introduce yourself in class", scene: "intro", bg: "--s2", skills: ["Stress and rhythm", "Fluency"], meta: "5 phrases · 4 min", available: false },
+  { id: "group", use: "Study", title: "Agree and disagree in a group", scene: "group", bg: "--s3", skills: ["Intonation", "Linking"], meta: "8 phrases · 5 min", available: false },
+  { id: "order", use: "Everyday life", title: "Order food and ask for changes", scene: "cafe", bg: "--s4", skills: ["Linking", "Sounds"], meta: "6 phrases · 4 min", available: false },
+  { id: "small", use: "Everyday life", title: "Small talk with a colleague", scene: "smalltalk", bg: "--s3", skills: ["Intonation", "Linking"], meta: "6 phrases · 4 min", available: false },
+  { id: "ask", use: "Everyday life", title: "Ask for help or directions", scene: "help", bg: "--s6", skills: ["Intonation", "Stress and rhythm"], meta: "5 phrases · 4 min", available: false },
+];
+
+export type Line = { who: "them"; text: string } | { who: "me"; phrases: Phrase[] };
+
+const me = (...p: [string, "fall" | "rise" | "level"][]): Line => ({ who: "me", phrases: p.map(([s, t]) => parsePhrase(s, t)) });
+
+// Stress marks are a teaching aid for General American English, written by hand: to be reviewed by a teacher.
+export const DETAIL: Record<string, Line[]> = {
+  disagree: [
+    { who: "them", text: "I think we should launch on Friday." },
+    me(["I [see] your {point}", "level"], ["but I'm {not}_sure we're [rea]dy", "fall"]),
+    { who: "them", text: "What would you suggest?" },
+    me(["Could we [test]_it on {Thurs}day", "rise"], ["and [launch]_on {Mon}day", "fall"]),
+  ],
+};
+
+export const SKILL_WHY: Record<Skill, string> = {
+  Intonation: "Soften a disagreement or ask a question with the right rise or fall.",
+  Linking: "Run words together, like “test it” and “launch on”.",
+  "Stress and rhythm": "Stress the word that carries your message, such as “not”.",
+  Sounds: "Tap the T in “get a” so it sounds like a quick D.",
+  Fluency: "Say each idea in one breath, then pause.",
+};
+
+/** The situations for a profile: where the learner uses English, those that practise weak skills first. */
+export function rankSituations(use: Use[], weak: Skill[]): Situation[] {
+  const pool = SITUATIONS.filter((s) => use.length === 0 || use.includes(s.use));
+  return pool
+    .map((s, i) => ({ s, i, n: s.skills.filter((k) => weak.includes(k)).length + (s.available ? 10 : 0) }))
+    .sort((a, b) => b.n - a.n || a.i - b.i)
+    .map((x) => x.s);
+}

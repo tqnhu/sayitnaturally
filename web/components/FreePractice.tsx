@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import CoachCard from "@/components/CoachCard";
 import type { HistoryItem } from "@/lib/history";
-import type { Settings } from "@/lib/settings";
+import { audienceOf, type Profile } from "@/lib/profile";
 import { analyseBlob } from "@/lib/audio";
 import { AnalysisError, METERS, fmtTime, type Analysis } from "@/lib/analysis";
 
@@ -13,7 +13,7 @@ const SAMPLE =
 
 type Phase = "idle" | "recording" | "analysing";
 
-export default function FreePractice({ s, onHistory }: { s: Settings; onHistory: (h: HistoryItem) => void }) {
+export default function FreePractice({ s, onHistory }: { s: Profile; onHistory: (h: HistoryItem) => void }) {
   const [text, setText] = useState(SAMPLE);
   const [phase, setPhase] = useState<Phase>("idle");
   const [result, setResult] = useState<Analysis | null>(null);
@@ -29,7 +29,7 @@ export default function FreePractice({ s, onHistory }: { s: Settings; onHistory:
     try {
       const a = await analyseBlob(blob);
       setResult(a);
-      onHistory({ d: Date.now(), mode: "Free", label: "Own text", pct: null, detail: `${a.dur}s, range ${a.range} st` });
+      onHistory({ d: Date.now(), mode: "Free", label: "Own text", pct: null, detail: `${a.dur}s, range ${a.range} st`, secs: Math.round(a.dur), m: { range: a.range, falling: a.falling, artic: a.artic, speakShare: a.speakShare } });
     } catch (e) {
       setResult(null);
       setError(
@@ -117,12 +117,12 @@ export default function FreePractice({ s, onHistory }: { s: Settings; onHistory:
   );
 }
 
-function Results({ a, text, s }: { a: Analysis; text: string; s: Settings }) {
+function Results({ a, text, s }: { a: Analysis; text: string; s: Profile }) {
   const { dur, rate, artic, speakShare, group, pausesPerMin, longPauses, f0, range, falling } = a;
   const body = {
     text: text.slice(0, 2000),
     native: s.native || "unknown",
-    audience: s.role,
+    audience: audienceOf(s),
     results: { dur, rate, artic, speakShare, group, pausesPerMin, longPauses: longPauses.slice(0, 20), f0, range, falling },
   };
   return (

@@ -78,3 +78,28 @@ export function voicesFor(lang: string): SpeechSynthesisVoice[] {
   if (typeof window === "undefined" || !("speechSynthesis" in window)) return [];
   return listVoices(window.speechSynthesis.getVoices(), lang);
 }
+
+/** Speak several lines one after another (a whole conversation). Calls onEnd when finished or stopped. */
+export function speakSequence(lines: string[], lang: string, voiceName = "", onEnd?: () => void): void {
+  if (typeof window === "undefined" || !("speechSynthesis" in window)) {
+    onEnd?.();
+    return;
+  }
+  const synth = window.speechSynthesis;
+  synth.cancel();
+  const v = pickVoice(synth.getVoices(), lang, voiceName);
+  lines.forEach((text, i) => {
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = lang;
+    if (v) u.voice = v;
+    if (i === lines.length - 1) {
+      u.onend = () => onEnd?.();
+      u.onerror = () => onEnd?.();
+    }
+    synth.speak(u);
+  });
+}
+
+export function stopSpeaking(): void {
+  if (typeof window !== "undefined" && "speechSynthesis" in window) window.speechSynthesis.cancel();
+}

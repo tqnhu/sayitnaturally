@@ -12,19 +12,21 @@ node tests/analysis_harness.js app/index.html my.wav       # run the app's analy
 ```
 
 ## Hosted web app (`web/`)
-Next.js app with two modes and one Settings panel for language choices (saved on the device):
-- **Learn**: pre-marked practice texts (or your own, marked up by Claude), words to drill, live scoring with the
-  browser's speech recognition (Chrome, Edge, Safari), coaching.
-- **Free practice**: paste a text, record or upload audio, see prosody meters and a pitch line, get coaching.
-Audio analysis runs in the browser. Claude mark-up and coaching go through `/api/markup` and `/api/coach` using
-the Vercel AI Gateway (no API key in code; set `AI_GATEWAY_API_KEY` locally).
+Next.js app, phone first. A welcome and five short questions build a profile that is saved only on the device
+(`web/lib/profile.ts`); the profile configures everything else:
+- **Learn:** a personalised home (daily goal, what to fix next, situations for where you use English, skills with
+  dots for what your attempts show and what you said), one finished situation with chat-style lines, longer
+  marked-up practice texts, and two lessons of four minutes. Live scoring uses the browser's speech recognition.
+- **Free practice:** paste a text, record or upload audio, see prosody meters and a pitch line, get coaching.
+- **Profile:** change any answer, pick a voice, export or delete your data.
+Audio analysis runs in the browser. Claude mark-up and coaching go through `/api/markup` and `/api/coach` using the
+Vercel AI Gateway (no API key in code; set `AI_GATEWAY_API_KEY` locally), rate limited to 8 requests a minute and
+40 an hour per client, 400 an hour overall (`web/lib/ratelimit*.ts`). The lesson and situation content is fixed,
+hand-written and needs teacher review (`web/lib/situations.ts`, `web/components/LessonView.tsx`).
 ```bash
 cd web && npm install
 npm run dev     # http://localhost:3000
-npm test        # analysis, mark-up parsing and scoring checks
+npm test        # analysis, mark-up, scoring, voices, rate limit, profile and skills checks
 ```
-Rate limits on the AI routes (`web/lib/ratelimit*.ts`): 8 requests a minute and 40 an hour per client, shared across
-`/api/coach` and `/api/markup`, plus 400 an hour overall. Counts are approximate (Vercel Runtime Cache, per region).
-Listen, Slow and Hear model use the best voice installed on the device (neural, natural or enhanced voices first);
-the Model voice setting lets you pick another (`web/lib/voices.ts`).
-Not built yet: server-side speech-to-text, accounts, sound-level scoring.
+Not built yet: more situations and lessons (only one situation is finished), server-side speech-to-text,
+accounts, sound-level scoring.

@@ -1,0 +1,81 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { speak, voicesFor } from "@/lib/recognizer";
+import { targetLabel, type Profile } from "@/lib/profile";
+import type { HistoryItem } from "@/lib/history";
+
+export default function ProfileScreen({
+  p, history, onChange, onEdit, onReset,
+}: {
+  p: Profile; history: HistoryItem[];
+  onChange: (patch: Partial<Profile>) => void; onEdit: (step: number) => void; onReset: () => void;
+}) {
+  const [voices, setVoices] = useState<string[]>([]);
+  const [confirm, setConfirm] = useState(false);
+
+  useEffect(() => {
+    const load = () => setVoices(voicesFor(p.target).map((v) => v.name));
+    load();
+    if (!("speechSynthesis" in window)) return;
+    window.speechSynthesis.addEventListener("voiceschanged", load);
+    return () => window.speechSynthesis.removeEventListener("voiceschanged", load);
+  }, [p.target]);
+
+  function exportData() {
+    const blob = new Blob([JSON.stringify({ profile: p, history }, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "sayit-data.json";
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  const Row = ({ label, value, step }: { label: string; value: string; step: number }) => (
+    <div className="prow">
+      <div><strong>{label}</strong><small>{value || "Not set"}</small></div>
+      <button className="link" onClick={() => onEdit(step)}>Change</button>
+    </div>
+  );
+
+  return (
+    <div className="screen-body">
+      <h1 style={{ fontSize: "1.5rem" }}>Profile</h1>
+      <div className="card">
+        <Row label="Language" value={`${targetLabel(p.target)}${p.native ? `, from ${p.native}` : ""}`} step={1} />
+        <Row label="Where you need English" value={p.use.join(", ")} step={2} />
+        <Row label="What feels hardest" value={p.hard.join(", ")} step={3} />
+        <Row label="Daily goal" value={`${p.mins} minutes`} step={4} />
+        <Row label="Coming up" value={p.soon} step={5} />
+        <div className="prow"><div><strong>Name</strong><small>{p.name || "Not set"}</small></div><button className="link" onClick={() => onEdit(5)}>Change</button></div>
+      </div>
+      <div className="card">
+        <label className="sel">Model voice
+          <select value={p.voiceName} onChange={(e) => onChange({ voiceName: e.target.value })}>
+            <option value="">Automatic (best on this device)</option>
+            {voices.map((v) => <option key={v} value={v}>{v}</option>)}
+          </select>
+        </label>
+        <button className="btn ghost sm" style={{ justifySelf: "start" }} onClick={() => speak("Say it naturally: let your voice fall at the end.", p.target, 1, p.voiceName)}>Test voice</button>
+        <small>Voices come from your device and browser, so the choice differs between devices.</small>
+      </div>
+      <div className="card soft">
+        <strong>Stored only on this device</strong>
+        <span className="small">Your profile and {history.length} saved attempt{history.length === 1 ? "" : "s"} never leave this device. Speech recognition in some browsers is processed by the browser&apos;s own service.</span>
+        <div className="row" style={{ marginTop: 4 }}>
+          <button className="btn ghost sm" onClick={exportData}>Export my data</button>
+          {!confirm ? (
+            <button className="btn ghost sm danger" onClick={() => setConfirm(true)}>Reset profile and history</button>
+          ) : (
+            <>
+              <span className="small">This cannot be undone.</span>
+              <button className="btn sm danger-fill" onClick={onReset}>Yes, delete everything</button>
+              <button className="link" onClick={() => setConfirm(false)}>Cancel</button>
+            </>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
