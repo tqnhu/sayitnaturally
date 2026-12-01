@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import CoachCard from "@/components/CoachCard";
+import { AiError, requestMarkup } from "@/lib/ai";
 import { PhraseText } from "@/components/PhraseView";
 import type { HistoryItem } from "@/lib/history";
 import { paraText, plainMarkup, type Markup } from "@/lib/markup";
@@ -42,24 +43,16 @@ export default function TextPractice({
     setMarking(true);
     setMarkErr("");
     try {
-      const res = await fetch("/api/markup", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ text: ownText.slice(0, 1500), target: targetLabel(p.target), native: p.native || "unknown" }),
-      });
-      if (res.status === 429) {
-        setMarkErr("You are going fast. Wait a minute, then try again.");
-        setMarking(false);
-        return;
-      }
-      if (!res.ok) throw new Error();
-      const m = (await res.json()) as Markup;
-      if (!m.paras?.length) throw new Error();
+      const m = (await requestMarkup({ text: ownText.slice(0, 1500), target: targetLabel(p.target), native: p.native || "unknown" })) as Markup;
+      if (!m.paras?.length) throw new AiError("unavailable");
       setOwn(m);
       setPara(0);
       sr.reset();
-    } catch {
-      setMarkErr("Mark-up is unavailable right now. You can still practise with plain phrases.");
+    } catch (e) {
+      const kind = e instanceof AiError ? e.kind : "unavailable";
+      setMarkErr(kind === "rate" ? "You are going fast. Wait a minute, then try again."
+        : kind === "key" ? "Your Anthropic API key was rejected. Check it in Profile."
+        : "Mark-up is unavailable right now. You can still practise with plain phrases.");
     }
     setMarking(false);
   }

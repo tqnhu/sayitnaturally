@@ -20,7 +20,9 @@ Next.js app, phone first. A welcome and five short questions build a profile tha
 - **Free practice:** record or upload your own reading (prosody meters, pitch line, coaching), or practise the
   ready-made marked-up practice texts and your own text marked up by Claude.
 - **Profile:** change any answer, pick a voice, export or delete your data.
-Audio analysis runs in the browser. Claude mark-up and coaching go through `/api/markup` and `/api/coach` using the
+Audio analysis runs in the browser. A learner can add their own Anthropic API key in Profile; coaching and mark-up
+then call Anthropic straight from the browser (`web/lib/ai.ts`), billed to them, and the key never reaches our
+server. Without a key they go through `/api/markup` and `/api/coach` using the
 Vercel AI Gateway (no API key in code; set `AI_GATEWAY_API_KEY` locally), rate limited to 8 requests a minute and
 40 an hour per client, 400 an hour overall (`web/lib/ratelimit*.ts`). The lesson and situation content is fixed,
 hand-written and needs teacher review (`web/lib/situations.ts`, `web/components/LessonView.tsx`).

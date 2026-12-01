@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { clearKey, getKey, isValidKey, maskKey, setKey } from "@/lib/aikey";
 import { speak, voicesFor } from "@/lib/recognizer";
 import { targetLabel, type Profile } from "@/lib/profile";
 import type { HistoryItem } from "@/lib/history";
@@ -13,6 +14,28 @@ export default function ProfileScreen({
 }) {
   const [voices, setVoices] = useState<string[]>([]);
   const [confirm, setConfirm] = useState(false);
+  const [saved, setSaved] = useState("");
+  const [draft, setDraft] = useState("");
+  const [keyErr, setKeyErr] = useState("");
+
+  useEffect(() => setSaved(getKey()), []);
+
+  function saveKey() {
+    if (!isValidKey(draft)) {
+      setKeyErr("That does not look like an Anthropic API key. It starts with sk-ant-.");
+      return;
+    }
+    if (setKey(draft)) {
+      setSaved(draft.trim());
+      setDraft("");
+      setKeyErr("");
+    } else setKeyErr("Could not save the key in this browser.");
+  }
+
+  function removeKey() {
+    clearKey();
+    setSaved("");
+  }
 
   useEffect(() => {
     const load = () => setVoices(voicesFor(p.target).map((v) => v.name));
@@ -59,6 +82,22 @@ export default function ProfileScreen({
         </label>
         <button className="btn ghost sm" style={{ justifySelf: "start" }} onClick={() => speak("Say it naturally: let your voice fall at the end.", p.target, 1, p.voiceName)}>Test voice</button>
         <small>Voices come from your device and browser, so the choice differs between devices.</small>
+      </div>
+      <div className="card">
+        <strong>AI coaching and mark-up</strong>
+        <span className="small">{saved ? `Using your own Anthropic API key (${maskKey(saved)}). No shared limits.` : "Using SayIt's shared AI, within fair-use limits. You can use your own Anthropic API key instead."}</span>
+        {saved ? (
+          <button className="btn ghost sm danger" style={{ justifySelf: "start" }} onClick={removeKey}>Remove my key</button>
+        ) : (
+          <>
+            <label className="sel">Your Anthropic API key (optional)
+              <input type="password" autoComplete="off" spellCheck={false} placeholder="sk-ant-..." value={draft} onChange={(e) => setDraft(e.target.value)} />
+            </label>
+            <button className="btn ghost sm" style={{ justifySelf: "start" }} onClick={saveKey} disabled={!draft.trim()}>Save key</button>
+            {keyErr && <span className="err">{keyErr}</span>}
+          </>
+        )}
+        <small>Your key is saved only in this browser and sent only to Anthropic, never to SayIt&apos;s server. Requests are billed to your Anthropic account. Use a key you can revoke, and remove it on shared devices.</small>
       </div>
       <div className="card soft">
         <strong>Stored only on this device</strong>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { aiMessage, requestCoach } from "@/lib/ai";
 import type { CoachReply } from "@/lib/coach";
 
 export default function CoachCard({
@@ -25,20 +26,9 @@ export default function CoachCard({
     setBusy(true);
     setErr("");
     try {
-      const res = await fetch("/api/coach", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify(body),
-      });
-      if (res.status === 429) {
-        setErr("You are going fast. Wait a minute, then try again.");
-        setBusy(false);
-        return;
-      }
-      if (!res.ok) throw new Error();
-      setCoach(await res.json());
-    } catch {
-      setErr("Coaching is unavailable right now. Your results are still correct.");
+      setCoach(await requestCoach(body));
+    } catch (e) {
+      setErr(aiMessage(e));
     }
     setBusy(false);
   }
