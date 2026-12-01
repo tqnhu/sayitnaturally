@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import type { CoachReply } from "@/lib/coach";
+import { coachRequest, type CoachReply } from "@/lib/coach";
+import { builtInTips } from "@/lib/tips";
 
 export default function CoachCard({
   body,
@@ -19,26 +20,37 @@ export default function CoachCard({
   const [coach, setCoach] = useState<CoachReply | null>(null);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
+  const [builtIn, setBuiltIn] = useState(false);
+
+  // When AI coaching cannot answer, show fixed tips worked out from the numbers instead of nothing.
+  function fallback(note: string) {
+    const parsed = coachRequest.safeParse(body);
+    const tips = parsed.success ? builtInTips(parsed.data) : null;
+    if (tips) {
+      setCoach(tips);
+      setBuiltIn(true);
+      setErr(note);
+    } else {
+      setErr("Coaching is unavailable right now. Your results are still correct.");
+    }
+  }
 
   async function go() {
     if (!body) return;
     setBusy(true);
     setErr("");
+    setBuiltIn(false);
     try {
       const res = await fetch("/api/coach", {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify(body),
       });
-      if (res.status === 429) {
-        setErr("You are going fast. Wait a minute, then try again.");
-        setBusy(false);
-        return;
-      }
-      if (!res.ok) throw new Error();
-      setCoach(await res.json());
+      if (res.status === 429) fallback("You are going fast, so here are built-in tips instead. Wait a minute for personalised coaching.");
+      else if (!res.ok) throw new Error();
+      else setCoach(await res.json());
     } catch {
-      setErr("Coaching is unavailable right now. Your results are still correct.");
+      fallback("AI coaching is unavailable right now, so here are built-in tips based on your numbers.");
     }
     setBusy(false);
   }
@@ -52,7 +64,7 @@ export default function CoachCard({
         </button>
       </div>
       <p className="status">{ready ? privacy : idleHint}</p>
-      {err && <p className="err">{err}</p>}
+      {err && <p className={builtIn ? "status" : "err"}>{err}</p>}
       {coach && (
         <div style={{ marginTop: 12 }}>
           <h3>{coach.headline}</h3>
