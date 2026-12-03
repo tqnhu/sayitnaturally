@@ -21,7 +21,7 @@ export { SKILLS };
 
 /** Dot beside a skill: filled when the attempts show it, outlined when the learner said so. */
 export function Flag({ measured, said }: { measured?: boolean; said?: boolean }) {
-  if (measured) return <span className="dotflag" title="Your attempts show it" />;
+  if (measured) return <span className="dotflag" title="Your practice suggests it" />;
   if (said) return <span className="dotflag said" title="You told us" />;
   return null;
 }

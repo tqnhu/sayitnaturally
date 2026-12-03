@@ -9,6 +9,7 @@ import type { HistoryItem } from "@/lib/history";
 import { paraWords } from "@/lib/markup";
 import { audienceOf, type Profile } from "@/lib/profile";
 import { speak, speakSequence, stopSpeaking } from "@/lib/recognizer";
+import { gentleLine } from "@/lib/tone";
 import { DETAIL, SITUATIONS, SKILL_WHY } from "@/lib/situations";
 import { LESSON_FOR, measuredSkills, told } from "@/lib/skills";
 import { useSpeakRun } from "@/lib/useSpeakRun";
@@ -91,7 +92,7 @@ export default function SituationView({
               </div>
               {active === i && sr.run && (
                 <div>
-                  <div className="score"><div className="big">{sr.run.score.pct}%</div><div className="small">words understood, about {sr.run.wpm} words per minute</div></div>
+                  <div className="score"><div className="big">{sr.run.score.pct}%</div><div><strong>words understood</strong><div className="small">{gentleLine(sr.run.score.pct, sr.run.score.words.filter((w) => w.k !== "ok").length)} About {sr.run.wpm} words per minute.</div></div></div>
                   <p style={{ lineHeight: 1.8, marginTop: 6 }}>
                     {sr.run.score.words.map((w, k) => (
                       <span key={k}><span className={`w ${w.k}`} title={w.k === "sub" ? `Heard: ${w.heard.join(" ")}` : w.k === "miss" ? "Not heard" : undefined} onClick={() => w.k !== "ok" && speak(w.word, p.target, 0.75, p.voiceName)}>{w.word}</span>{" "}</span>
@@ -103,9 +104,9 @@ export default function SituationView({
           ),
         )}
       </div>
-      <p className="small"><span className="s">Blue</span> stressed &middot; <span className="m">coral</span> main stress &middot; {"‿"} link &middot; the line shows how your voice should move. Your browser&apos;s speech recognition may send audio to its maker&apos;s service.</p>
+      <p className="small"><span className="s">Blue</span> stressed &middot; <span className="m">underlined</span> main stress &middot; {"‿"} link &middot; the line shows how your voice should move. Your browser&apos;s speech recognition may send audio to its maker&apos;s service.</p>
 
-      <CoachCard body={coachBody} ready={!!sr.run} idleHint="After you say a line, the coach turns the result into specific fixes." button="Get corrections" privacy="Sends the text, your score and which words were misheard, never audio." />
+      <CoachCard body={coachBody} ready={!!sr.run} idleHint="After you say a line, the coach turns the result into specific fixes." button="Get tips" privacy="Sends the text, your score and which words were misheard, never audio." />
 
       <h3>Skills in this situation</h3>
       {s.skills.map((k) => (

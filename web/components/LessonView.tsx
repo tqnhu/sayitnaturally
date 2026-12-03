@@ -7,6 +7,7 @@ import type { HistoryItem } from "@/lib/history";
 import { paraWords, parsePhrase, type Phrase, type Tone } from "@/lib/markup";
 import type { Profile } from "@/lib/profile";
 import { speak } from "@/lib/recognizer";
+import { gentleLine } from "@/lib/tone";
 import type { LessonId } from "@/lib/skills";
 import { useSpeakRun } from "@/lib/useSpeakRun";
 
@@ -120,7 +121,7 @@ export default function LessonView({
         )}
         {step === 2 && (
           <>
-            <h3>{id === "link" ? "Say each chunk as one sound" : "Lift the coral word"}</h3>
+            <h3>{id === "link" ? "Say each chunk as one sound" : "Lift the underlined word"}</h3>
             <div className="chat">
               {L.chunks.map((c, i) => (
                 <div className="msg me" key={i}>
@@ -130,7 +131,7 @@ export default function LessonView({
                     <button className="btn sm ghost" onClick={() => speak(text(c), p.target, 1, p.voiceName)}>Listen</button>
                     {active === i && <span className="small">{sr.listening ? sr.live || "Listening…" : sr.msg}</span>}
                   </div>
-                  {active === i && sr.run && <div className="score"><div className="big">{sr.run.score.pct}%</div><div className="small">words understood</div></div>}
+                  {active === i && sr.run && <div className="score"><div className="big">{sr.run.score.pct}%</div><div><strong>words understood</strong><div className="small">{gentleLine(sr.run.score.pct, sr.run.score.words.filter((w) => w.k !== "ok").length)}</div></div></div>}
                 </div>
               ))}
             </div>

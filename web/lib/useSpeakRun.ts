@@ -56,7 +56,7 @@ export function useSpeakRun(lang: string) {
         const secs = Math.max(1, (st.last - st.t0) / 1000);
         const r: Run = { score, wpm: Math.round((score.said.split(" ").length / secs) * 60), gaps: st.gaps, secs, text };
         setRun(r);
-        setMsg("Done. Tap a coral word to hear it.");
+        setMsg("Done. Tap a highlighted word to hear it.");
         onDone?.(r);
       },
     );

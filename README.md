@@ -33,5 +33,6 @@ npm test        # analysis, mark-up, scoring, voices, rate limit, profile and sk
 ```
 When AI coaching is unavailable, the coaching card shows built-in tips worked out from the numbers
 (`web/lib/tips.ts`), so it is never blank and needs no AI.
+The look is the calm "Quiet Neutral" theme (`docs/DESIGN.md`, tokens in `web/app/globals.css`), in light and dark.
 Not built yet: more situations and lessons (only one situation is finished), server-side speech-to-text,
 accounts, sound-level scoring.

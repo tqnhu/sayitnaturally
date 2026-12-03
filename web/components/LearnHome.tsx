@@ -26,8 +26,8 @@ export default function LearnHome({
   const ring = Math.min(1, secondsToday(history) / (p.mins * 60));
   const tiles = rankSituations(p.use, [...said, ...SKILLS.filter((s) => flags[s])]);
   const evidence =
-    fix.evidence === "attempts" ? `Your attempts show this across ${attempts} attempt${attempts === 1 ? "" : "s"}.` :
-    fix.evidence === "told" ? "You said this feels hardest." : "A good place to start.";
+    fix.evidence === "attempts" ? `Your practice suggests this, across ${attempts} attempt${attempts === 1 ? "" : "s"}.` :
+    fix.evidence === "told" ? "A gentle place to start. You said this feels hardest." : "A good place to start.";
 
   return (
     <div className="stack">
@@ -42,7 +42,7 @@ export default function LearnHome({
             <circle cx="29" cy="29" r="24" fill="none" stroke="var(--line)" strokeWidth="7" />
             <circle cx="29" cy="29" r="24" fill="none" stroke="var(--good)" strokeWidth="7" strokeLinecap="round" strokeDasharray={`${ring * 150.8} 150.8`} transform="rotate(-90 29 29)" />
           </svg>
-          <div><strong>{mins} of {p.mins} minutes today</strong><div className="small">Your daily goal. Speaking time counts.</div></div>
+          <div><strong>{mins} of {p.mins} minutes today</strong><div className="small">Take your time. Small steps add up.</div></div>
         </div>
       </div>
 
@@ -51,10 +51,10 @@ export default function LearnHome({
       )}
 
       <div className="card soft">
-        <span className="tag">Fix next</span>
+        <span className="tag">Next small step</span>
         <h3 style={{ fontSize: "1.05rem" }}>{FIX_TITLE[lesson]}</h3>
         <span className="small">{evidence}</span>
-        <button className="btn" style={{ justifySelf: "start" }} onClick={() => onLesson(lesson)}>Open 4-minute lesson</button>
+        <button className="btn" style={{ justifySelf: "start" }} onClick={() => onLesson(lesson)}>Start, 4 minutes</button>
       </div>
 
       <div>
@@ -70,7 +70,7 @@ export default function LearnHome({
             </button>
           ))}
         </div>
-        <div className="legend"><span><span className="dotflag" /> your attempts show it</span><span><span className="dotflag said" /> you told us</span></div>
+        <div className="legend"><span><span className="dotflag" /> your practice suggests it</span><span><span className="dotflag said" /> you told us</span></div>
         <div className="tiles">
           {tiles.map((s) => (
             <button key={s.id} className={`tile${skill && !s.skills.includes(skill) ? " dim" : ""}${s.available ? "" : " soon"}`} disabled={!s.available} onClick={() => onSituation(s.id)}>

@@ -9,6 +9,7 @@ import { paraText, plainMarkup, type Markup } from "@/lib/markup";
 import { PRESETS } from "@/lib/presets";
 import { audienceOf, targetLabel, type Profile } from "@/lib/profile";
 import { speak } from "@/lib/recognizer";
+import { gentleLine } from "@/lib/tone";
 import { useSpeakRun } from "@/lib/useSpeakRun";
 
 const OWN = -1;
@@ -131,7 +132,7 @@ export default function TextPractice({
                 ))}
                 <div className="legend">
                   <span><b style={{ color: "var(--brand)" }}>Blue</b> stressed</span>
-                  <span><b style={{ color: "var(--acc)", textDecoration: "underline" }}>Coral</b> main stress</span>
+                  <span><b style={{ color: "var(--brand)", textDecoration: "underline" }}>Underlined</b> main stress</span>
                   <span>{"‿"} link</span><span>{"↘"} fall</span><span>{"↗"} rise</span>
                 </div>
                 {markup.focus.length > 0 && (
@@ -172,7 +173,7 @@ export default function TextPractice({
               <div>
                 <div className="score">
                   <div className="big">{run.score.pct}%</div>
-                  <div><strong>words understood</strong><div className="small">About {run.wpm} words per minute, {run.gaps} noticeable pause{run.gaps === 1 ? "" : "s"} (approx.)</div></div>
+                  <div><strong>words understood</strong><div className="small">{gentleLine(run.score.pct, run.score.words.filter((w) => w.k !== "ok").length)} About {run.wpm} words per minute, {run.gaps} noticeable pause{run.gaps === 1 ? "" : "s"} (approx.)</div></div>
                 </div>
                 <p className="mt" style={{ lineHeight: 1.8 }}>
                   {run.score.words.map((w, i) => (
@@ -185,7 +186,7 @@ export default function TextPractice({
               </div>
             )}
           </section>
-          <CoachCard body={coachBody} ready={!!run} idleHint="After you speak, the coach turns your result into specific fixes and drills." button="Get corrections" privacy="Sends the text, your score and which words were misheard, never audio." />
+          <CoachCard body={coachBody} ready={!!run} idleHint="After you speak, the coach turns your result into specific fixes and drills." button="Get tips" privacy="Sends the text, your score and which words were misheard, never audio." />
         </div>
       </div>
     </div>

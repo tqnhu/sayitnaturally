@@ -203,7 +203,7 @@ function Pitch({ a }: { a: Analysis }) {
           </text>
         </g>
       ))}
-      <path d={d} stroke="var(--acc)" strokeWidth="3" strokeLinecap="round" fill="none" />
+      <path d={d} stroke="var(--brand)" strokeWidth="3" strokeLinecap="round" fill="none" />
       {ticks.map((t) => (
         <text key={t} x={X(t)} y={H - 5} fontSize="12" textAnchor="middle" fill="var(--mute)">
           {fmtTime(t)}
