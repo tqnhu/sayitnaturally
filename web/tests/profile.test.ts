@@ -39,4 +39,16 @@ const r = rankSituations(["Work", "Everyday life"], ["Intonation"]);
 ok("available situation comes first", r[0].id === "disagree");
 ok("only the chosen contexts appear", r.every((s) => s.use !== "Study"));
 ok("no choice shows everything", rankSituations([], []).length === 10);
+
+import { DETAIL, SITUATIONS } from "../lib/situations.ts";
+import { LESSON_FOR, SKILLS } from "../lib/skills.ts";
+import { paraWords } from "../lib/markup.ts";
+const done = SITUATIONS.filter((x) => x.available);
+ok("two situations are finished", done.length === 2 && done.some((x) => x.id === "standup"));
+ok("every finished situation has a conversation", done.every((x) => (DETAIL[x.id] ?? []).length >= 4));
+ok("the stand-up has six phrases of yours", DETAIL.standup.flatMap((l) => (l.who === "me" ? l.phrases : [])).length === 6);
+ok("every phrase has a main stress word", done.every((x) => DETAIL[x.id].every((l) => l.who === "them" || l.phrases.every((p) => p.w.some((w) => w.main)))));
+ok("phrase words keep their spelling", paraWords({ phrases: DETAIL.standup.flatMap((l) => (l.who === "me" ? l.phrases : [])) }).join(" ").includes("I'm waiting on access"));
+ok("every skill opens a lesson", SKILLS.every((k) => ["link", "key", "pause"].includes(LESSON_FOR[k])));
+ok("fluency has its own lesson", LESSON_FOR.Fluency === "pause");
 process.exit(bad ? 1 : 0);

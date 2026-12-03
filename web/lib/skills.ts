@@ -3,7 +3,7 @@ import type { Hard } from "./profile.ts";
 
 export const SKILLS = ["Stress and rhythm", "Linking", "Intonation", "Sounds", "Fluency"] as const;
 export type Skill = (typeof SKILLS)[number];
-export type LessonId = "link" | "key";
+export type LessonId = "link" | "key" | "pause";
 
 export const HARD_SKILLS: Record<Hard, Skill[]> = {
   "People ask me to repeat myself": ["Stress and rhythm", "Sounds"],
@@ -18,7 +18,7 @@ export const LESSON_FOR: Record<Skill, LessonId> = {
   Linking: "link",
   Intonation: "key",
   Sounds: "link",
-  Fluency: "key",
+  Fluency: "pause",
 };
 
 export const told = (hard: Hard[]): Skill[] => [...new Set(hard.flatMap((h) => HARD_SKILLS[h] ?? []))];

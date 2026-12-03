@@ -7,15 +7,15 @@ import ProgressCard from "@/components/ProgressCard";
 import { minutesToday, secondsToday, type HistoryItem } from "@/lib/history";
 import type { Profile } from "@/lib/profile";
 import { rankSituations } from "@/lib/situations";
-import { LESSON_FOR, measuredSkills, nextFix, SKILLS, told, type Skill } from "@/lib/skills";
+import { LESSON_FOR, measuredSkills, nextFix, SKILLS, told, type LessonId, type Skill } from "@/lib/skills";
 
-const FIX_TITLE: Record<string, string> = { key: "Lift the key word of each phrase", link: "Linking a final consonant to a vowel" };
+const FIX_TITLE: Record<string, string> = { key: "Lift the key word of each phrase", link: "Linking a final consonant to a vowel", pause: "Say each idea in one breath" };
 
 export default function LearnHome({
   p, history, greeting, onSituation, onLesson, onProfile,
 }: {
   p: Profile; history: HistoryItem[]; greeting: string;
-  onSituation: (id: string) => void; onLesson: (id: "link" | "key") => void; onProfile: () => void;
+  onSituation: (id: string) => void; onLesson: (id: LessonId) => void; onProfile: () => void;
 }) {
   const [skill, setSkill] = useState<Skill | "">("");
   const { flags, attempts } = measuredSkills(history);

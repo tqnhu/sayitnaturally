@@ -28,7 +28,14 @@ const LESSONS: Record<LessonId, { title: string; steps: string[]; chunks: Chunk[
     steps: ["See it", "Why", "Try it", "Use it"],
     sample: "I see your point",
     chunks: [chunk("I [see] your {point}", "level"), chunk("We [need] more {time}", "fall"), chunk("Could we [test]_it on {Thurs}day", "rise")],
-    uses: [{ id: "disagree", label: "Disagree politely in a meeting" }],
+    uses: [{ id: "disagree", label: "Disagree politely in a meeting" }, { id: "standup", label: "Give your stand-up update" }],
+  },
+  pause: {
+    title: "Say each idea in one breath",
+    steps: ["See it", "Why", "Try it", "Use it"],
+    sample: "Yesterday I finished the login page, and started the payment tests",
+    chunks: [chunk("[Yes]terday I [fin]ished the {log}in page", "level"), chunk("Today I'll [fin]ish the {pay}ment tests", "level"), chunk("I'm [wait]ing_on [ac]cess to the {test} server", "fall")],
+    uses: [{ id: "standup", label: "Give your stand-up update" }],
   },
 };
 
@@ -69,6 +76,26 @@ function KeyPicture() {
   );
 }
 
+function PausePicture() {
+  const word = (x: number, w: number, t: string) => (
+    <g><rect x={x} y="0" width={w} height="30" rx="8" fill="var(--soft)" stroke="var(--brand)" /><text x={x + w / 2} y="20" textAnchor="middle" fontSize="13" fill="var(--ink)">{t}</text></g>
+  );
+  return (
+    <svg viewBox="0 0 360 190" width="100%" role="img" aria-label="Pausing between every word compared with one breath per idea">
+      <text x="12" y="16" fontSize="11" fill="var(--mute)">Pause after every word</text>
+      <g transform="translate(12 24)">{word(0, 66, "Yesterday")}{word(74, 22, "I")}{word(104, 58, "finished")}{word(170, 36, "the")}{word(214, 46, "login")}{word(268, 40, "page")}</g>
+      <text x="12" y="104" fontSize="11" fill="var(--mute)">One breath per idea, then a pause</text>
+      <g transform="translate(12 114)">
+        <rect x="0" y="0" width="248" height="30" rx="15" fill="var(--soft)" stroke="var(--brand)" strokeWidth="2" />
+        <text x="124" y="20" textAnchor="middle" fontSize="13" fill="var(--ink)">Yesterday I finished the login page</text>
+        <rect x="272" y="0" width="76" height="30" rx="15" fill="none" stroke="var(--furn)" strokeDasharray="4 4" />
+        <text x="310" y="20" textAnchor="middle" fontSize="11" fill="var(--mute)">pause</text>
+      </g>
+      <text x="12" y="178" fontSize="11" fill="var(--mute)">Pause between ideas, not inside them</text>
+    </svg>
+  );
+}
+
 export default function LessonView({
   id, p, onBack, onSituation, onHistory,
 }: {
@@ -96,8 +123,8 @@ export default function LessonView({
       <div className="stack">
         {step === 0 && (
           <>
-            <h3>{id === "link" ? "The last sound moves to the next word" : "The voice rises on the word that matters"}</h3>
-            {id === "link" ? <LinkPicture /> : <KeyPicture />}
+            <h3>{id === "link" ? "The last sound moves to the next word" : id === "key" ? "The voice rises on the word that matters" : "A whole idea in one breath"}</h3>
+            {id === "link" ? <LinkPicture /> : id === "key" ? <KeyPicture /> : <PausePicture />}
             <div className="row">
               <button className="btn sm" onClick={() => speak(L.sample, p.target, 1, p.voiceName)}>Listen</button>
               <button className="btn sm ghost" onClick={() => speak(L.sample, p.target, 0.7, p.voiceName)}>Slow</button>
@@ -113,6 +140,15 @@ export default function LessonView({
             </tbody></table>
           </>
         )}
+        {step === 1 && id === "pause" && (
+          <>
+            <h3>Pause between ideas, not between words</h3>
+            <p>Natural speakers say a whole idea in one breath, then pause before the next one. A pause after every word makes you hard to follow, and a pause in the middle of an idea can sound unsure. Planning your ideas first makes the pauses easy.</p>
+            <table><thead><tr><th>Idea</th><th>One breath</th></tr></thead><tbody>
+              <tr><td>What you did</td><td>Yesterday I finished the login page</td></tr><tr><td>What you will do</td><td>Today I&apos;ll finish the payment tests</td></tr><tr><td>What is in the way</td><td>I&apos;m waiting on access to the test server</td></tr>
+            </tbody></table>
+          </>
+        )}
         {step === 1 && id === "key" && (
           <>
             <h3>One word carries the message</h3>
@@ -121,7 +157,7 @@ export default function LessonView({
         )}
         {step === 2 && (
           <>
-            <h3>{id === "link" ? "Say each chunk as one sound" : "Lift the underlined word"}</h3>
+            <h3>{id === "link" ? "Say each chunk as one sound" : id === "key" ? "Lift the underlined word" : "Say each idea in one breath"}</h3>
             <div className="chat">
               {L.chunks.map((c, i) => (
                 <div className="msg me" key={i}>

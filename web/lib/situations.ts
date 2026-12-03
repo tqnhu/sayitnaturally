@@ -3,12 +3,13 @@ import type { Skill } from "./skills.ts";
 import type { Use } from "./profile.ts";
 
 export type SceneKey = "meeting" | "lecture" | "cafe" | "standup" | "present" | "group" | "intro" | "client" | "smalltalk" | "help";
-export type Situation = { id: string; use: Use; title: string; scene: SceneKey; bg: string; skills: Skill[]; meta: string; available: boolean };
+export type Situation = { id: string; use: Use; title: string; scene: SceneKey; bg: string; skills: Skill[]; meta: string; available: boolean; why?: Partial<Record<Skill, string>> };
 
-// The first release has one finished situation; the others are shown so the plan is visible.
+// Finished situations are marked available; the others are shown so the plan is visible.
 export const SITUATIONS: Situation[] = [
   { id: "disagree", use: "Work", title: "Disagree politely in a meeting", scene: "meeting", bg: "--s1", skills: ["Intonation", "Linking", "Stress and rhythm"], meta: "7 phrases · 5 min", available: true },
-  { id: "standup", use: "Work", title: "Give your stand-up update", scene: "standup", bg: "--s4", skills: ["Stress and rhythm", "Fluency"], meta: "6 phrases · 4 min", available: false },
+  { id: "standup", use: "Work", title: "Give your stand-up update", scene: "standup", bg: "--s4", skills: ["Stress and rhythm", "Fluency"], meta: "6 phrases · 4 min", available: true,
+    why: { "Stress and rhythm": "Stress the word that carries your news, like \u201Clogin\u201D, \u201Cpayment\u201D and \u201Cpull\u201D.", Fluency: "Say each update in one breath: what you did, what you will do, what is in the way." } },
   { id: "open", use: "Work", title: "Open a presentation", scene: "present", bg: "--s6", skills: ["Stress and rhythm", "Fluency"], meta: "6 phrases · 5 min", available: false },
   { id: "delay", use: "Work", title: "Explain a delay to a client", scene: "client", bg: "--s2", skills: ["Intonation", "Linking"], meta: "6 phrases · 5 min", available: false },
   { id: "lecture", use: "Study", title: "Ask a question in a lecture", scene: "lecture", bg: "--s5", skills: ["Intonation", "Linking"], meta: "6 phrases · 4 min", available: false },
@@ -30,6 +31,15 @@ export const DETAIL: Record<string, Line[]> = {
     me(["I [see] your {point}", "level"], ["but I'm {not}_sure we're [rea]dy", "fall"]),
     { who: "them", text: "What would you suggest?" },
     me(["Could we [test]_it on {Thurs}day", "rise"], ["and [launch]_on {Mon}day", "fall"]),
+  ],
+  standup: [
+    { who: "them", text: "Morning. Can you give us your update?" },
+    me(["[Yes]terday I [fin]ished the {log}in page", "level"], ["and [star]ted the [pay]ment {tests}", "fall"]),
+    { who: "them", text: "Great. And today?" },
+    me(["Today I'll [fin]ish the {pay}ment tests", "level"], ["and [re]view a {pull} request", "fall"]),
+    { who: "them", text: "Any blockers?" },
+    me(["I'm [wait]ing_on [ac]cess to the {test} server", "level"], ["but I can [work]_on the {docs} meanwhile", "fall"]),
+    { who: "them", text: "Thanks. That sounds good." },
   ],
 };
 

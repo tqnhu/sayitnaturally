@@ -11,14 +11,14 @@ import { audienceOf, type Profile } from "@/lib/profile";
 import { speak, speakSequence, stopSpeaking } from "@/lib/recognizer";
 import { gentleLine } from "@/lib/tone";
 import { DETAIL, SITUATIONS, SKILL_WHY } from "@/lib/situations";
-import { LESSON_FOR, measuredSkills, told } from "@/lib/skills";
+import { LESSON_FOR, measuredSkills, told, type LessonId } from "@/lib/skills";
 import { useSpeakRun } from "@/lib/useSpeakRun";
 
 export default function SituationView({
   id, p, history, onBack, onLesson, onHistory,
 }: {
   id: string; p: Profile; history: HistoryItem[];
-  onBack: () => void; onLesson: (l: "link" | "key") => void; onHistory: (h: HistoryItem) => void;
+  onBack: () => void; onLesson: (l: LessonId) => void; onHistory: (h: HistoryItem) => void;
 }) {
   const s = SITUATIONS.find((x) => x.id === id) ?? SITUATIONS[0];
   const lines = DETAIL[s.id] ?? [];
@@ -112,7 +112,7 @@ export default function SituationView({
       {s.skills.map((k) => (
         <button className="skillcard" key={k} onClick={() => onLesson(LESSON_FOR[k])}>
           <span className="r"><SkillIcon skill={k} /><strong>{k}</strong><Flag measured={flags[k]} said={said.includes(k)} /></span>
-          <span className="small">{SKILL_WHY[k]}</span>
+          <span className="small">{s.why?.[k] ?? SKILL_WHY[k]}</span>
           <small>4-minute lesson {"→"}</small>
         </button>
       ))}
