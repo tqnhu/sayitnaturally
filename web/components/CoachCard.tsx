@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { AiError, requestCoach } from "@/lib/ai";
 import { coachRequest, type CoachReply } from "@/lib/coach";
 import { builtInTips } from "@/lib/tips";
 
@@ -41,16 +42,14 @@ export default function CoachCard({
     setErr("");
     setBuiltIn(false);
     try {
-      const res = await fetch("/api/coach", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify(body),
-      });
-      if (res.status === 429) fallback("You are going fast, so here are built-in tips instead. Wait a minute for personalised coaching.");
-      else if (!res.ok) throw new Error();
-      else setCoach(await res.json());
-    } catch {
-      fallback("AI coaching is unavailable right now, so here are built-in tips based on your numbers.");
+      setCoach(await requestCoach(body));
+    } catch (e) {
+      const kind = e instanceof AiError ? e.kind : "unavailable";
+      fallback(
+        kind === "key" ? "Your Anthropic API key was rejected (check it in Profile), so here are built-in tips instead."
+        : kind === "rate" ? "You are going fast, so here are built-in tips instead. Wait a minute for personalised coaching."
+        : "AI coaching is unavailable right now, so here are built-in tips based on your numbers.",
+      );
     }
     setBusy(false);
   }
