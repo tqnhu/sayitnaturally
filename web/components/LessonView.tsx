@@ -11,8 +11,9 @@ import { gentleLine } from "@/lib/tone";
 import type { LessonId } from "@/lib/skills";
 import { useSpeakRun } from "@/lib/useSpeakRun";
 
-type Chunk = { phrase: Phrase; note?: string };
-const chunk = (s: string, t: Tone, note?: string): Chunk => ({ phrase: parsePhrase(s, t), note });
+type Chunk = { phrases: Phrase[] };
+const chunk = (s: string, t: Tone): Chunk => ({ phrases: [parsePhrase(s, t)] });
+const list = (...p: [string, Tone][]): Chunk => ({ phrases: p.map(([s, t]) => parsePhrase(s, t)) });
 
 // Lesson content is written by hand as fixed content. Examples are General American English and need teacher review.
 const LESSONS: Record<LessonId, { title: string; steps: string[]; chunks: Chunk[]; sample: string; uses: { id: string; label: string }[] }> = {
@@ -29,6 +30,13 @@ const LESSONS: Record<LessonId, { title: string; steps: string[]; chunks: Chunk[
     sample: "I see your point",
     chunks: [chunk("I [see] your {point}", "level"), chunk("We [need] more {time}", "fall"), chunk("Could we [test]_it on {Thurs}day", "rise")],
     uses: [{ id: "disagree", label: "Disagree politely in a meeting" }, { id: "standup", label: "Give your stand-up update" }],
+  },
+  list: {
+    title: "Rise, rise, fall: speaking in lists",
+    steps: ["See it", "Why", "Try it", "Use it"],
+    sample: "what happened, why it matters, and what we do next",
+    chunks: [list(["{Pens}", "rise"], ["{pa}per", "rise"], ["and a {lap}top", "fall"]), list(["what {hap}pened", "rise"], ["why it {mat}ters", "rise"], ["and what we do {next}", "fall"]), list(["{Mon}day", "rise"], ["{Wednes}day", "rise"], ["or {Fri}day", "fall"])],
+    uses: [{ id: "open", label: "Open a presentation" }],
   },
   pause: {
     title: "Say each idea in one breath",
@@ -76,6 +84,22 @@ function KeyPicture() {
   );
 }
 
+function ListPicture() {
+  return (
+    <svg viewBox="0 0 360 200" width="100%" role="img" aria-label="Pitch rises on each item in a list and falls on the last one">
+      <path d="M14 128 C30 120 46 108 62 96 L92 112 C128 104 162 84 190 70 L222 86 C250 92 274 124 296 146" fill="none" stroke="var(--brand)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx="62" cy="96" r="6" fill="var(--acc)" /><circle cx="190" cy="70" r="6" fill="var(--acc)" /><circle cx="296" cy="146" r="6" fill="var(--acc)" />
+      <g fontSize="12" fill="var(--mute)" textAnchor="middle"><text x="62" y="78">rise</text><text x="190" y="52">rise</text></g>
+      <text x="312" y="140" fontSize="12" fill="var(--mute)">fall</text>
+      <g fontSize="13" fill="var(--ink)" textAnchor="middle">
+        <text x="62" y="176">what happened</text>
+        <text x="190" y="176">why it matters</text>
+        <text x="296" y="170">and what we</text><text x="296" y="188">do next</text>
+      </g>
+    </svg>
+  );
+}
+
 function PausePicture() {
   const word = (x: number, w: number, t: string) => (
     <g><rect x={x} y="0" width={w} height="30" rx="8" fill="var(--soft)" stroke="var(--brand)" /><text x={x + w / 2} y="20" textAnchor="middle" fontSize="13" fill="var(--ink)">{t}</text></g>
@@ -105,7 +129,7 @@ export default function LessonView({
   const [step, setStep] = useState(0);
   const [active, setActive] = useState(0);
   const sr = useSpeakRun(p.target);
-  const text = (c: Chunk) => paraWords({ phrases: [c.phrase] }).join(" ");
+  const text = (c: Chunk) => paraWords({ phrases: c.phrases }).join(" ");
 
   function say(i: number) {
     if (active !== i) sr.reset();
@@ -123,8 +147,8 @@ export default function LessonView({
       <div className="stack">
         {step === 0 && (
           <>
-            <h3>{id === "link" ? "The last sound moves to the next word" : id === "key" ? "The voice rises on the word that matters" : "A whole idea in one breath"}</h3>
-            {id === "link" ? <LinkPicture /> : id === "key" ? <KeyPicture /> : <PausePicture />}
+            <h3>{id === "link" ? "The last sound moves to the next word" : id === "key" ? "The voice rises on the word that matters" : id === "list" ? "Rise on each item, fall on the last" : "A whole idea in one breath"}</h3>
+            {id === "link" ? <LinkPicture /> : id === "key" ? <KeyPicture /> : id === "list" ? <ListPicture /> : <PausePicture />}
             <div className="row">
               <button className="btn sm" onClick={() => speak(L.sample, p.target, 1, p.voiceName)}>Listen</button>
               <button className="btn sm ghost" onClick={() => speak(L.sample, p.target, 0.7, p.voiceName)}>Slow</button>
@@ -137,6 +161,15 @@ export default function LessonView({
             <p>When a word ends in a consonant and the next one starts with a vowel, the consonant moves across. Speech sounds smooth, and you speed up without rushing.</p>
             <table><thead><tr><th>Written</th><th>Sounds like</th></tr></thead><tbody>
               <tr><td>an apple</td><td>a-napple</td></tr><tr><td>check in</td><td>che-kin</td></tr><tr><td>pick it up</td><td>pi-ki-dup (the T taps like a D)</td></tr>
+            </tbody></table>
+          </>
+        )}
+        {step === 1 && id === "list" && (
+          <>
+            <h3>Your voice says "more is coming", then "I am done"</h3>
+            <p>In a list, the voice rises on each item to tell the listener more is coming, and falls on the last item to say the list is finished. Falling on every item sounds like separate statements, and rising on the last one leaves people waiting.</p>
+            <table><thead><tr><th>List</th><th>Voice</th></tr></thead><tbody>
+              <tr><td>pens, paper and a laptop</td><td>rise, rise, fall</td></tr><tr><td>what happened, why it matters, and what we do next</td><td>rise, rise, fall</td></tr>
             </tbody></table>
           </>
         )}
@@ -157,11 +190,11 @@ export default function LessonView({
         )}
         {step === 2 && (
           <>
-            <h3>{id === "link" ? "Say each chunk as one sound" : id === "key" ? "Lift the underlined word" : "Say each idea in one breath"}</h3>
+            <h3>{id === "link" ? "Say each chunk as one sound" : id === "key" ? "Lift the underlined word" : id === "list" ? "Rise on each item, fall on the last" : "Say each idea in one breath"}</h3>
             <div className="chat">
               {L.chunks.map((c, i) => (
                 <div className="msg me" key={i}>
-                  <div className="ph"><div><div className="t"><PhraseText phrase={c.phrase} arrow={false} /></div>{id === "key" && <Contour tone={c.phrase.tone} />}</div></div>
+                  <div className="ph"><div><div className="t">{c.phrases.map((ph, k) => <span key={k}><PhraseText phrase={ph} arrow={id === "list"} />{id === "list" && k < c.phrases.length - 1 && <span className="tone">, </span>}</span>)}</div>{id === "key" && <Contour tone={c.phrases[0].tone} />}</div></div>
                   <div className="row">
                     <button className={`btn sm${active === i && sr.listening ? " rec" : ""}`} onClick={() => say(i)}>{active === i && sr.listening ? "Stop" : "Say it"}</button>
                     <button className="btn sm ghost" onClick={() => speak(text(c), p.target, 1, p.voiceName)}>Listen</button>
