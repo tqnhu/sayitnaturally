@@ -24,7 +24,7 @@ export const SITUATIONS: Situation[] = [
     why: { Intonation: "Rise at the end of a question that checks agreement; fall when you are sure.", Linking: "Run words together: \u201Cnot_sure\u201D, \u201Cshare_it\u201D, \u201Cis_that\u201D." },
     lessons: { Intonation: "question" } },
   { id: "order", use: "Everyday life", title: "Order food and ask for changes", scene: "cafe", bg: "--s4", skills: ["Linking", "Sounds"], meta: "6 phrases · 4 min", available: true,
-    why: { Linking: "Run words together: \u201Ccould_I\u201D, \u201Cget_a\u201D, \u201Cthanks_a\u201D.", Sounds: "Tap the T in \u201Cget a\u201D and \u201Ca lot\u201D so it sounds like a quick D." } },
+    why: { Linking: "Run words together: \u201Ccould_I\u201D, \u201Cget_a\u201D, \u201Cthanks_a\u201D.", Sounds: "Tap the T in \u201Cget a\u201D and \u201Clatte\u201D so it sounds like a quick D." } },
   { id: "small", use: "Everyday life", title: "Small talk with a colleague", scene: "smalltalk", bg: "--s3", skills: ["Intonation", "Linking"], meta: "6 phrases · 4 min", available: true,
     why: { Intonation: "Fall on friendly statements and on questions that start with where or how; rise to hand the turn back.", Linking: "Run words together: \u201CHow_about\u201D, \u201Cdid_you\u201D, \u201CLet_me\u201D." },
     lessons: { Intonation: "question" } },
