@@ -8,7 +8,7 @@ agreed; each gate is evidence, not a deadline. The user journey and pain points 
 - Hosted web app (Next.js on Vercel), phone first, calm "Quiet Neutral" theme in light and dark (`docs/DESIGN.md`).
 - Profile built from five questions, saved only on the device; it configures the app (language, situations, skills, goal).
 - Learn: personalised home, six finished situations (meeting disagreement, stand-up update, open a presentation, ask a
-  question in a lecture) and five 4-minute lessons (linking, key word, one breath per idea, lists, questions).
+  question in a lecture, introduce yourself in class, explain a delay to a client) and five 4-minute lessons (linking, key word, one breath per idea, lists, questions).
 - Free practice: record or upload for rhythm and pitch meters; ready-made and own-text practice with marked-up scripts.
 - Scoring with the browser's speech recognition; gentle result wording.
 - AI coaching and mark-up with Google Gemini (shared key in `GOOGLE_GENERATIVE_AI_API_KEY`, or the learner's own key),
