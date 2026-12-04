@@ -2,6 +2,7 @@
 // Run from web/: node scripts/review-sheet.ts
 import { writeFileSync } from "node:fs";
 import { DETAIL, SITUATIONS } from "../lib/situations.ts";
+import { LESSONS } from "../lib/lessons.ts";
 import { splitStress, type MWord } from "../lib/markup.ts";
 
 const show = (w: MWord) => {
@@ -33,6 +34,14 @@ for (const s of SITUATIONS.filter((x) => x.available)) {
       heard = "";
     }
   }
+  out.push("");
+}
+out.push("## Lessons", "", "Each lesson has a short explanation (in `web/components/LessonView.tsx` for the first five, `web/lib/lessons.ts` for the newer ones) and three practice chunks. Please check the explanations as well as these chunks.", "");
+for (const [id, L] of Object.entries(LESSONS)) {
+  out.push(`### ${L.title} (${id})`, "");
+  if (L.generic) out.push(`${L.generic.whyH}. ${L.generic.whyP}`, "", ...L.generic.rows.map(([a, b]) => `- ${a} \u2192 ${b}`), "");
+  out.push("| # | Learner says | Voice | OK? | Correction |", "|---|---|---|---|---|");
+  L.chunks.forEach((c, i) => c.phrases.forEach((p, k) => out.push(`| ${i + 1}${c.phrases.length > 1 ? "." + (k + 1) : ""} | ${p.w.map((w, j) => show(w) + (w.link && j < p.w.length - 1 ? "\u203F" : " ")).join("").trim()} | ${TONE[p.tone]} |  |  |`)));
   out.push("");
 }
 writeFileSync(new URL("../../docs/CONTENT-REVIEW.md", import.meta.url), out.join("\n"));

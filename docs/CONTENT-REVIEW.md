@@ -79,3 +79,136 @@ Skills: Stress and rhythm, Fluency. 5 phrases · 3 min.
 | 3 | Nice to meet you, Mai. Where are you from? | I'm from Ma**drid** | stays level |  |  |
 | 4 | (same turn) | and I'm *stud*ying bi**ol**ogy | falls |  |  |
 | 5 | Great. Why that subject? | I've‿*al*ways *loved* **sci**ence | falls |  |  |
+
+## Agree and disagree in a group (Study)
+
+Skills: Intonation, Linking. 8 phrases · 5 min.
+
+| # | Other speaker | Learner says | Voice | OK? | Correction |
+|---|---|---|---|---|---|
+| 1 | I think we should split the work by chapter. | I a**gree** | stays level |  |  |
+| 2 | (same turn) | that *makes* **sense** | falls |  |  |
+| 3 | But some chapters are longer than others. | That's a *good* i**de**a | stays level |  |  |
+| 4 | (same turn) | but I'm **not**‿sure it's *fair* | falls |  |  |
+| 5 | (same turn) | Could we *share*‿it e**qual**ly | rises |  |  |
+| 6 | That works for me. Who will start? | I'll *take* the **first** part | stays level |  |  |
+| 7 | (same turn) | is‿that *o*kay with **ev**eryone | rises |  |  |
+| 8 | (same turn) | or *shall* we **swap** | rises |  |  |
+
+## Order food and ask for changes (Everyday life)
+
+Skills: Linking, Sounds. 6 phrases · 4 min.
+
+| # | Other speaker | Learner says | Voice | OK? | Correction |
+|---|---|---|---|---|---|
+| 1 | Hi, what can I get for you? | Could‿I *get*‿a **lat**te | rises |  |  |
+| 2 | (same turn) | with **oat** milk | falls |  |  |
+| 3 | Sure. Anything to eat? | *Yes*, I'll *have*‿a **muf**fin | stays level |  |  |
+| 4 | (same turn) | but with*out* **nuts** | falls |  |  |
+| 5 | Here or to go? | To **go**, please | falls |  |  |
+| 6 | (same turn) | *Thanks*‿a **lot** | falls |  |  |
+
+## Small talk with a colleague (Everyday life)
+
+Skills: Intonation, Linking. 6 phrases · 4 min.
+
+| # | Other speaker | Learner says | Voice | OK? | Correction |
+|---|---|---|---|---|---|
+| 1 | Hey, how was your weekend? | It was **great**, thanks | falls |  |  |
+| 2 | (same turn) | How‿a*bout* **you** | rises |  |  |
+| 3 | Pretty good. I went hiking on Saturday. | Oh **nice** | falls |  |  |
+| 4 | (same turn) | *Where* did‿you **go** | falls |  |  |
+| 5 | Up in the hills. You should come next time. | That *sounds* **fun** | falls |  |  |
+| 6 | (same turn) | Let‿me *know* the **date** | falls |  |  |
+
+## Ask for help or directions (Everyday life)
+
+Skills: Intonation, Stress and rhythm. 5 phrases · 4 min.
+
+| # | Other speaker | Learner says | Voice | OK? | Correction |
+|---|---|---|---|---|---|
+| 1 | Can I help you? | Ex**cuse** me | rises |  |  |
+| 2 | (same turn) | Could you *help* me **find** the *sta*tion | rises |  |  |
+| 3 | Sure. Go straight, then turn left at the bank. | **Straight** a*head* | stays level |  |  |
+| 4 | (same turn) | then **left**‿at the bank | falls |  |  |
+| 5 | Yes. It's about five minutes on foot. | *Thanks* so **much** | falls |  |  |
+
+## Lessons
+
+Each lesson has a short explanation (in `web/components/LessonView.tsx` for the first five, `web/lib/lessons.ts` for the newer ones) and three practice chunks. Please check the explanations as well as these chunks.
+
+### Linking a final consonant to a vowel (link)
+
+| # | Learner says | Voice | OK? | Correction |
+|---|---|---|---|---|
+| 1 | Could you *turn*‿off the light | falls |  |  |
+| 2 | I'll *check*‿in with the team | falls |  |  |
+| 3 | Please *pick*‿it‿up | falls |  |  |
+
+### Lift the key word of each phrase (key)
+
+| # | Learner says | Voice | OK? | Correction |
+|---|---|---|---|---|
+| 1 | I *see* your **point** | stays level |  |  |
+| 2 | We *need* more **time** | falls |  |  |
+| 3 | Could we *test*‿it on **Thurs**day | rises |  |  |
+
+### Questions: when to rise and when to fall (question)
+
+| # | Learner says | Voice | OK? | Correction |
+|---|---|---|---|---|
+| 1 | is‿it *a*vailable **on**line | rises |  |  |
+| 2 | *Where* does the **da**ta come from | falls |  |  |
+| 3 | How *ma*ny *stu*dents took **part** | falls |  |  |
+
+### Rise, rise, fall: speaking in lists (list)
+
+| # | Learner says | Voice | OK? | Correction |
+|---|---|---|---|---|
+| 1.1 | **Pens** | rises |  |  |
+| 1.2 | **pa**per | rises |  |  |
+| 1.3 | and a **lap**top | falls |  |  |
+| 2.1 | what **hap**pened | rises |  |  |
+| 2.2 | why it **mat**ters | rises |  |  |
+| 2.3 | and what we do **next** | falls |  |  |
+| 3.1 | **Mon**day | rises |  |  |
+| 3.2 | **Wednes**day | rises |  |  |
+| 3.3 | or **Fri**day | falls |  |  |
+
+### Say each idea in one breath (pause)
+
+| # | Learner says | Voice | OK? | Correction |
+|---|---|---|---|---|
+| 1 | *Yes*terday I *fin*ished the **log**in page | stays level |  |  |
+| 2 | Today I'll *fin*ish the **pay**ment tests | stays level |  |  |
+| 3 | I'm *wait*ing‿on *ac*cess to the **test** server | falls |  |  |
+
+### Tap the T between vowels (tap)
+
+American English taps the T when it sits between vowels. When a T comes between two vowel sounds, and the stress is before it, the tongue taps the ridge behind your top teeth once, very fast. It sounds close to a soft D. Saying a crisp T every time is clear, but it sounds careful and slow. It also works across words, so “get a” sounds like “ge-da”. A T at the start of a stressed syllable, like in “attack”, stays a T.
+
+- water → wah-der
+- better → be-der
+- get a → ge-da
+- what a → wha-da
+
+| # | Learner says | Voice | OK? | Correction |
+|---|---|---|---|---|
+| 1 | Could‿I *get*‿a **lat**te | rises |  |  |
+| 2 | It's a *bet*ter i**de**a | falls |  |  |
+| 3 | *Wait*‿a **min**ute | falls |  |  |
+
+### Small words are quick and quiet (weak)
+
+English keeps a beat, and small words give way to it. Words like to, for, of, and, a and can carry no news, so natural speakers say them short, low and with a lazy vowel. The key words get the beat. This is why English sounds rhythmic, and it is also why a careful, full pronunciation of every small word can make you sound slow and flat.
+
+- a cup of tea → a CUP uh TEA
+- thanks for your help → THANKS fer yer HELP
+- to the station → tuh thuh STAtion
+- bread and butter → BREAD n BUTter
+
+| # | Learner says | Voice | OK? | Correction |
+|---|---|---|---|---|
+| 1 | I'd *like*‿a *cup* of **tea** | falls |  |  |
+| 2 | Could you *tell*‿me the **way**‿to the *sta*tion | rises |  |  |
+| 3 | *Thanks* for your **help** | falls |  |  |

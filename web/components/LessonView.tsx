@@ -4,55 +4,13 @@ import { useState } from "react";
 import { Contour } from "@/components/Bits";
 import { PhraseText } from "@/components/PhraseView";
 import type { HistoryItem } from "@/lib/history";
-import { paraWords, parsePhrase, type Phrase, type Tone } from "@/lib/markup";
+import { LESSONS, type Chunk } from "@/lib/lessons";
+import { paraWords } from "@/lib/markup";
 import type { Profile } from "@/lib/profile";
 import { speak } from "@/lib/recognizer";
 import { gentleLine } from "@/lib/tone";
 import type { LessonId } from "@/lib/skills";
 import { useSpeakRun } from "@/lib/useSpeakRun";
-
-type Chunk = { phrases: Phrase[] };
-const chunk = (s: string, t: Tone): Chunk => ({ phrases: [parsePhrase(s, t)] });
-const list = (...p: [string, Tone][]): Chunk => ({ phrases: p.map(([s, t]) => parsePhrase(s, t)) });
-
-// Lesson content is written by hand as fixed content. Examples are General American English and need teacher review.
-const LESSONS: Record<LessonId, { title: string; steps: string[]; chunks: Chunk[]; sample: string; uses: { id: string; label: string }[] }> = {
-  link: {
-    title: "Linking a final consonant to a vowel",
-    steps: ["See it", "Why", "Try it", "Use it"],
-    sample: "turn off",
-    chunks: [chunk("Could you [turn]_off the light", "fall"), chunk("I'll [check]_in with the team", "fall"), chunk("Please [pick]_it_up", "fall")],
-    uses: [{ id: "disagree", label: "Disagree politely in a meeting" }],
-  },
-  key: {
-    title: "Lift the key word of each phrase",
-    steps: ["See it", "Why", "Try it", "Use it"],
-    sample: "I see your point",
-    chunks: [chunk("I [see] your {point}", "level"), chunk("We [need] more {time}", "fall"), chunk("Could we [test]_it on {Thurs}day", "rise")],
-    uses: [{ id: "disagree", label: "Disagree politely in a meeting" }, { id: "standup", label: "Give your stand-up update" }],
-  },
-  question: {
-    title: "Questions: when to rise and when to fall",
-    steps: ["See it", "Why", "Try it", "Use it"],
-    sample: "Is it available online? Where does the data come from?",
-    chunks: [chunk("is_it [a]vailable {on}line", "rise"), chunk("[Where] does the {da}ta come from", "fall"), chunk("How [ma]ny [stu]dents took {part}", "fall")],
-    uses: [{ id: "lecture", label: "Ask a question in a lecture" }],
-  },
-  list: {
-    title: "Rise, rise, fall: speaking in lists",
-    steps: ["See it", "Why", "Try it", "Use it"],
-    sample: "what happened, why it matters, and what we do next",
-    chunks: [list(["{Pens}", "rise"], ["{pa}per", "rise"], ["and a {lap}top", "fall"]), list(["what {hap}pened", "rise"], ["why it {mat}ters", "rise"], ["and what we do {next}", "fall"]), list(["{Mon}day", "rise"], ["{Wednes}day", "rise"], ["or {Fri}day", "fall"])],
-    uses: [{ id: "open", label: "Open a presentation" }],
-  },
-  pause: {
-    title: "Say each idea in one breath",
-    steps: ["See it", "Why", "Try it", "Use it"],
-    sample: "Yesterday I finished the login page, and started the payment tests",
-    chunks: [chunk("[Yes]terday I [fin]ished the {log}in page", "level"), chunk("Today I'll [fin]ish the {pay}ment tests", "level"), chunk("I'm [wait]ing_on [ac]cess to the {test} server", "fall")],
-    uses: [{ id: "standup", label: "Give your stand-up update" }],
-  },
-};
 
 function LinkPicture() {
   return (
@@ -140,6 +98,40 @@ function PausePicture() {
   );
 }
 
+function TapPicture() {
+  return (
+    <svg viewBox="0 0 360 170" width="100%" role="img" aria-label="The T in water becomes a quick D-like tap">
+      <text x="20" y="24" fontSize="11" fill="var(--mute)">You write</text>
+      <g fontSize="22" fill="var(--ink)" textAnchor="middle">
+        <text x="180" y="60">wa<tspan fill="var(--acc)" fontWeight="600">t</tspan>er</text>
+      </g>
+      <path d="M180 74 L180 106" stroke="var(--acc)" strokeWidth="2.5" strokeLinecap="round" />
+      <path d="M180 106 l-6 -8 M180 106 l6 -8" stroke="var(--acc)" strokeWidth="2.5" strokeLinecap="round" />
+      <text x="20" y="104" fontSize="11" fill="var(--mute)">You say</text>
+      <g fontSize="22" fill="var(--ink)" textAnchor="middle">
+        <text x="180" y="146">wa<tspan fill="var(--acc)" fontWeight="600">d</tspan>er</text>
+      </g>
+      <text x="260" y="146" fontSize="12" fill="var(--mute)">one quick tap</text>
+    </svg>
+  );
+}
+
+function WeakPicture() {
+  const box = (x: number, w: number, h: number, t: string, key: boolean) => (
+    <g key={x}>
+      <rect x={x} y={110 - h} width={w} height={h} rx="8" fill={key ? "var(--soft)" : "none"} stroke={key ? "var(--brand)" : "var(--furn)"} strokeWidth={key ? 2 : 1} />
+      <text x={x + w / 2} y={110 - h / 2 + 5} textAnchor="middle" fontSize={key ? 15 : 11} fill={key ? "var(--ink)" : "var(--mute)"} fontWeight={key ? 600 : 400}>{t}</text>
+    </g>
+  );
+  return (
+    <svg viewBox="0 0 360 170" width="100%" role="img" aria-label="Key words are long and strong; small words are short and quiet">
+      {box(14, 40, 30, "I'd", false)}{box(60, 62, 62, "like", true)}{box(128, 22, 26, "a", false)}{box(156, 62, 62, "cup", true)}{box(224, 28, 26, "of", false)}{box(258, 84, 62, "tea", true)}
+      <text x="14" y="140" fontSize="12" fill="var(--mute)">Small words: short, low, quiet. Key words: long, higher, clear.</text>
+      <text x="14" y="160" fontSize="12" fill="var(--mute)">The beat falls on the key words.</text>
+    </svg>
+  );
+}
+
 export default function LessonView({
   id, p, onBack, onSituation, onHistory,
 }: {
@@ -167,12 +159,21 @@ export default function LessonView({
       <div className="stack">
         {step === 0 && (
           <>
-            <h3>{id === "link" ? "The last sound moves to the next word" : id === "key" ? "The voice rises on the word that matters" : id === "list" ? "Rise on each item, fall on the last" : id === "question" ? "Rise for yes or no, fall for the rest" : "A whole idea in one breath"}</h3>
-            {id === "link" ? <LinkPicture /> : id === "key" ? <KeyPicture /> : id === "list" ? <ListPicture /> : id === "question" ? <QuestionPicture /> : <PausePicture />}
+            <h3>{L.generic ? L.generic.see : id === "link" ? "The last sound moves to the next word" : id === "key" ? "The voice rises on the word that matters" : id === "list" ? "Rise on each item, fall on the last" : id === "question" ? "Rise for yes or no, fall for the rest" : "A whole idea in one breath"}</h3>
+            {id === "tap" ? <TapPicture /> : id === "weak" ? <WeakPicture /> : id === "link" ? <LinkPicture /> : id === "key" ? <KeyPicture /> : id === "list" ? <ListPicture /> : id === "question" ? <QuestionPicture /> : <PausePicture />}
             <div className="row">
               <button className="btn sm" onClick={() => speak(L.sample, p.target, 1, p.voiceName)}>Listen</button>
               <button className="btn sm ghost" onClick={() => speak(L.sample, p.target, 0.7, p.voiceName)}>Slow</button>
             </div>
+          </>
+        )}
+        {step === 1 && L.generic && (
+          <>
+            <h3>{L.generic.whyH}</h3>
+            <p>{L.generic.whyP}</p>
+            <table><thead><tr><th>{L.generic.head[0]}</th><th>{L.generic.head[1]}</th></tr></thead><tbody>
+              {L.generic.rows.map(([a, b]) => <tr key={a}><td>{a}</td><td>{b}</td></tr>)}
+            </tbody></table>
           </>
         )}
         {step === 1 && id === "link" && (
@@ -219,7 +220,7 @@ export default function LessonView({
         )}
         {step === 2 && (
           <>
-            <h3>{id === "link" ? "Say each chunk as one sound" : id === "key" ? "Lift the underlined word" : id === "list" ? "Rise on each item, fall on the last" : id === "question" ? "Rise or fall at the end" : "Say each idea in one breath"}</h3>
+            <h3>{L.generic ? L.generic.tryH : id === "link" ? "Say each chunk as one sound" : id === "key" ? "Lift the underlined word" : id === "list" ? "Rise on each item, fall on the last" : id === "question" ? "Rise or fall at the end" : "Say each idea in one breath"}</h3>
             <div className="chat">
               {L.chunks.map((c, i) => (
                 <div className="msg me" key={i}>
