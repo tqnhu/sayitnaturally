@@ -2,7 +2,7 @@ import { z } from "zod";
 import { METERS } from "./analysis.ts";
 
 // Google Gemini model used for coaching and mark-up (a fast, low-cost Flash model with structured output).
-export const MODEL = "gemini-3.8-flash";
+export const MODEL = "gemini-3.8-flash"; // the first model tried; see MODELS in gemini.ts for the fallbacks
 
 const results = z.object({
   dur: z.number(),

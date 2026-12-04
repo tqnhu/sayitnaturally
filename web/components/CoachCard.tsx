@@ -48,7 +48,7 @@ export default function CoachCard({
       fallback(
         kind === "key" ? "Your Gemini API key was rejected (check it in Profile), so here are built-in tips instead."
         : kind === "rate" ? "You are going fast, so here are built-in tips instead. Wait a minute for personalised coaching."
-        : "AI coaching is unavailable right now, so here are built-in tips based on your numbers.",
+        : "AI coaching is busy or unavailable right now, so here are built-in tips based on your numbers.",
       );
     }
     setBusy(false);
@@ -62,7 +62,7 @@ export default function CoachCard({
           {busy ? "Coach is thinking…" : button}
         </button>
       </div>
-      <p className="status">{ready ? privacy : idleHint}</p>
+      <p className="status">{busy ? "This can take up to 30 seconds. If the AI is busy you will get built-in tips instead." : ready ? privacy : idleHint}</p>
       {err && <p className={builtIn ? "status" : "err"}>{err}</p>}
       {coach && (
         <div style={{ marginTop: 12 }}>
