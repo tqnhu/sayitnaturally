@@ -41,7 +41,7 @@ everyday life) chooses their situations.
 |---|---|---|---|
 | Fear of being judged | Student | Private practice, profile and history stay on the device | Resolved. Caveat: some browsers send speech to their own recognition service; the app says so |
 | "I don't know what I'm doing wrong" | Both | Marked-up lines, scored words, coaching that explains why | Partly: no sound-by-sound check |
-| Scores without a reason | Both | Stress, links and tone shown on every line; five lessons explain the method | Mostly resolved |
+| Scores without a reason | Both | Stress, links and tone shown on every line; seven lessons explain the method | Mostly resolved |
 | Few chances to speak | Student | Four situations, three practice texts, any text of their own | Partly: one student situation |
 | Practice that does not fit the job | Worker | Three work situations and own-text practice | Partly: more situations are "Coming soon" |
 | No time | Worker | 4-minute lessons and a daily goal | Partly: no reminders |

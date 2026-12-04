@@ -19,7 +19,7 @@ agreed; each gate is evidence, not a deadline. The user journey and pain points 
 
 ```mermaid
 flowchart TD
-  S["Shipped<br/>profile, Learn, 4 situations, 5 lessons,<br/>Free practice, Gemini coaching, tips"]
+  S["Shipped<br/>profile, Learn, 10 situations, 7 lessons,<br/>Free practice, Gemini coaching, tips"]
   G0{{"Gate: tested on real phones<br/>with a real Gemini key"}}
   A["Phase A: trusted content<br/>teacher review, remaining situations"]
   G1{{"Gate: a named reviewer<br/>has signed off the content"}}

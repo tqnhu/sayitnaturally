@@ -15,8 +15,7 @@ node tests/analysis_harness.js app/index.html my.wav       # run the app's analy
 Next.js app, phone first. A welcome and five short questions build a profile that is saved only on the device
 (`web/lib/profile.ts`); the profile configures everything else:
 - **Learn:** a personalised home (daily goal, what to fix next, situations for where you use English, skills with
-  dots for what your attempts show and what you said), four finished situations with chat-style lines (a meeting disagreement, a stand-up update, opening a
-  presentation and asking a question in a lecture), and five lessons of four minutes. Live scoring uses the browser's speech recognition.
+  dots for what your attempts show and what you said), ten situations with chat-style lines (for work, study and everyday life, such as a meeting disagreement, a stand-up update, ordering food and asking for directions), and seven lessons of four minutes. Live scoring uses the browser's speech recognition.
 - **Free practice:** record or upload your own reading (prosody meters, pitch line, coaching), or practise the
   ready-made marked-up practice texts and your own text marked up by AI.
 - **Profile:** change any answer, pick a voice, export or delete your data.
