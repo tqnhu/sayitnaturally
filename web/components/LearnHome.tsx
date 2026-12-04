@@ -9,7 +9,7 @@ import type { Profile } from "@/lib/profile";
 import { rankSituations } from "@/lib/situations";
 import { LESSON_FOR, measuredSkills, nextFix, SKILLS, told, type LessonId, type Skill } from "@/lib/skills";
 
-const FIX_TITLE: Record<string, string> = { key: "Lift the key word of each phrase", link: "Linking a final consonant to a vowel", pause: "Say each idea in one breath" };
+const FIX_TITLE: Record<string, string> = { key: "Lift the key word of each phrase", link: "Linking a final consonant to a vowel", pause: "Say each idea in one breath", list: "Rise, rise, fall: speaking in lists" };
 
 export default function LearnHome({
   p, history, greeting, onSituation, onLesson, onProfile,
@@ -46,9 +46,16 @@ export default function LearnHome({
         </div>
       </div>
 
-      {p.soon !== "Nothing specific" && (
+      {p.soon === "A presentation" ? (
+        <div className="card soft">
+          <span className="tag">Coming up: a presentation</span>
+          <strong>Prep: Open a presentation</strong>
+          <span className="small">Greet, say what you will cover, and invite questions. 7 phrases, 5 minutes.</span>
+          <button className="btn" style={{ justifySelf: "start" }} onClick={() => onSituation("open")}>Start prep</button>
+        </div>
+      ) : p.soon !== "Nothing specific" ? (
         <div className="card"><span className="tag">Coming up: {p.soon.toLowerCase()}</span><span className="small">A prep plan for this is on its way. Until then, the situations below build the same skills.</span></div>
-      )}
+      ) : null}
 
       <div className="card soft">
         <span className="tag">Next small step</span>

@@ -110,7 +110,7 @@ export default function SituationView({
 
       <h3>Skills in this situation</h3>
       {s.skills.map((k) => (
-        <button className="skillcard" key={k} onClick={() => onLesson(LESSON_FOR[k])}>
+        <button className="skillcard" key={k} onClick={() => onLesson(s.lessons?.[k] ?? LESSON_FOR[k])}>
           <span className="r"><SkillIcon skill={k} /><strong>{k}</strong><Flag measured={flags[k]} said={said.includes(k)} /></span>
           <span className="small">{s.why?.[k] ?? SKILL_WHY[k]}</span>
           <small>4-minute lesson {"→"}</small>

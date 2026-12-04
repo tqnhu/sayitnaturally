@@ -1,16 +1,18 @@
 import { parsePhrase, type Phrase } from "./markup.ts";
-import type { Skill } from "./skills.ts";
+import type { LessonId, Skill } from "./skills.ts";
 import type { Use } from "./profile.ts";
 
 export type SceneKey = "meeting" | "lecture" | "cafe" | "standup" | "present" | "group" | "intro" | "client" | "smalltalk" | "help";
-export type Situation = { id: string; use: Use; title: string; scene: SceneKey; bg: string; skills: Skill[]; meta: string; available: boolean; why?: Partial<Record<Skill, string>> };
+export type Situation = { id: string; use: Use; title: string; scene: SceneKey; bg: string; skills: Skill[]; meta: string; available: boolean; why?: Partial<Record<Skill, string>>; lessons?: Partial<Record<Skill, LessonId>> };
 
 // Finished situations are marked available; the others are shown so the plan is visible.
 export const SITUATIONS: Situation[] = [
   { id: "disagree", use: "Work", title: "Disagree politely in a meeting", scene: "meeting", bg: "--s1", skills: ["Intonation", "Linking", "Stress and rhythm"], meta: "7 phrases · 5 min", available: true },
   { id: "standup", use: "Work", title: "Give your stand-up update", scene: "standup", bg: "--s4", skills: ["Stress and rhythm", "Fluency"], meta: "6 phrases · 4 min", available: true,
     why: { "Stress and rhythm": "Stress the word that carries your news, like \u201Clogin\u201D, \u201Cpayment\u201D and \u201Cpull\u201D.", Fluency: "Say each update in one breath: what you did, what you will do, what is in the way." } },
-  { id: "open", use: "Work", title: "Open a presentation", scene: "present", bg: "--s6", skills: ["Stress and rhythm", "Fluency"], meta: "6 phrases · 5 min", available: false },
+  { id: "open", use: "Work", title: "Open a presentation", scene: "present", bg: "--s6", skills: ["Intonation", "Stress and rhythm", "Fluency"], meta: "7 phrases · 5 min", available: true,
+    why: { Intonation: "In a list, rise on each item and fall on the last: what happened, why it matters, and what we do next.", "Stress and rhythm": "Stress the word that carries your message, like \u201Csales\u201D, \u201Cthree\u201D and \u201Cnext\u201D.", Fluency: "Say each point in one breath, then pause before the next one." },
+    lessons: { Intonation: "list" } },
   { id: "delay", use: "Work", title: "Explain a delay to a client", scene: "client", bg: "--s2", skills: ["Intonation", "Linking"], meta: "6 phrases · 5 min", available: false },
   { id: "lecture", use: "Study", title: "Ask a question in a lecture", scene: "lecture", bg: "--s5", skills: ["Intonation", "Linking"], meta: "6 phrases · 4 min", available: false },
   { id: "intro", use: "Study", title: "Introduce yourself in class", scene: "intro", bg: "--s2", skills: ["Stress and rhythm", "Fluency"], meta: "5 phrases · 4 min", available: false },
@@ -40,6 +42,14 @@ export const DETAIL: Record<string, Line[]> = {
     { who: "them", text: "Any blockers?" },
     me(["I'm [wait]ing_on [ac]cess to the {test} server", "level"], ["but I can [work]_on the {docs} meanwhile", "fall"]),
     { who: "them", text: "Thanks. That sounds good." },
+  ],
+  open: [
+    { who: "them", text: "Thanks for joining. Over to you." },
+    me(["Good {morn}ing, [ev]eryone", "fall"], ["Today I'll [talk] a[bout] our {sales} re[sults]", "fall"]),
+    { who: "them", text: "Great. What will you cover?" },
+    me(["I'll [cov]er {three} things", "level"], ["what {hap}pened", "rise"], ["why it {mat}ters", "rise"], ["and what we do {next}", "fall"]),
+    { who: "them", text: "Sounds good. Go ahead." },
+    me(["Please [ask]_any {ques}tions as we go", "fall"]),
   ],
 };
 
