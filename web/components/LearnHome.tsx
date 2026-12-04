@@ -9,7 +9,7 @@ import type { Profile } from "@/lib/profile";
 import { rankSituations } from "@/lib/situations";
 import { LESSON_FOR, measuredSkills, nextFix, SKILLS, told, type LessonId, type Skill } from "@/lib/skills";
 
-const FIX_TITLE: Record<string, string> = { key: "Lift the key word of each phrase", link: "Linking a final consonant to a vowel", pause: "Say each idea in one breath", list: "Rise, rise, fall: speaking in lists" };
+const FIX_TITLE: Record<string, string> = { key: "Lift the key word of each phrase", link: "Linking a final consonant to a vowel", pause: "Say each idea in one breath", list: "Rise, rise, fall: speaking in lists", question: "Questions: when to rise and when to fall" };
 
 export default function LearnHome({
   p, history, greeting, onSituation, onLesson, onProfile,

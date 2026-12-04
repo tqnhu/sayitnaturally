@@ -15,8 +15,8 @@ node tests/analysis_harness.js app/index.html my.wav       # run the app's analy
 Next.js app, phone first. A welcome and five short questions build a profile that is saved only on the device
 (`web/lib/profile.ts`); the profile configures everything else:
 - **Learn:** a personalised home (daily goal, what to fix next, situations for where you use English, skills with
-  dots for what your attempts show and what you said), three finished situations with chat-style lines (a meeting disagreement, a stand-up update and opening a
-  presentation), and four lessons of four minutes. Live scoring uses the browser's speech recognition.
+  dots for what your attempts show and what you said), four finished situations with chat-style lines (a meeting disagreement, a stand-up update, opening a
+  presentation and asking a question in a lecture), and five lessons of four minutes. Live scoring uses the browser's speech recognition.
 - **Free practice:** record or upload your own reading (prosody meters, pitch line, coaching), or practise the
   ready-made marked-up practice texts and your own text marked up by AI.
 - **Profile:** change any answer, pick a voice, export or delete your data.
@@ -37,5 +37,5 @@ npm test        # analysis, mark-up, scoring, voices, rate limit, profile and sk
 When AI coaching is unavailable, the coaching card shows built-in tips worked out from the numbers
 (`web/lib/tips.ts`), so it is never blank and needs no AI.
 The look is the calm "Quiet Neutral" theme (`docs/DESIGN.md`, tokens in `web/app/globals.css`), in light and dark.
-Not built yet: more situations and lessons (three situations are finished), server-side speech-to-text,
+Not built yet: more situations and lessons (four situations are finished), server-side speech-to-text,
 accounts, sound-level scoring.

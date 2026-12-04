@@ -3,7 +3,7 @@ import type { Hard } from "./profile.ts";
 
 export const SKILLS = ["Stress and rhythm", "Linking", "Intonation", "Sounds", "Fluency"] as const;
 export type Skill = (typeof SKILLS)[number];
-export type LessonId = "link" | "key" | "pause" | "list";
+export type LessonId = "link" | "key" | "pause" | "list" | "question";
 
 export const HARD_SKILLS: Record<Hard, Skill[]> = {
   "People ask me to repeat myself": ["Stress and rhythm", "Sounds"],
