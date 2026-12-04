@@ -4,7 +4,7 @@ Learn how native speakers stress, link, breathe and use pitch, then practise and
 
 - Live app (claude.ai artifact): https://claude.ai/artifact/N9k4igGqmuXyXuemi7H6TC
 - Source: `app/index.html` (open it in a browser; Claude features only work inside claude.ai)
-- Start with `CLAUDE.md`, then `docs/`.
+- Start with `CLAUDE.md`, then `docs/` (`docs/USER-JOURNEY.md` and `docs/ROADMAP.md` for where the product is and where it goes).
 
 ```bash
 python3 tools/analyze_recording.py my_recording.m4a        # offline prosody report
