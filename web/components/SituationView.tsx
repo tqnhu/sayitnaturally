@@ -12,6 +12,7 @@ import { speak, speakSequence, stopSpeaking } from "@/lib/recognizer";
 import { gentleLine } from "@/lib/tone";
 import { DETAIL, SITUATIONS, SKILL_WHY } from "@/lib/situations";
 import { LESSON_FOR, measuredSkills, told, type LessonId } from "@/lib/skills";
+import { detailOf } from "@/lib/progress";
 import { useSpeakRun } from "@/lib/useSpeakRun";
 
 export default function SituationView({
@@ -44,7 +45,7 @@ export default function SituationView({
   function say(i: number) {
     if (active !== i) sr.reset();
     setActive(i);
-    sr.toggle(textOf(i), (r) => onHistory({ d: Date.now(), mode: "Learn", label: s.title, pct: r.score.pct, detail: `${r.wpm} wpm`, secs: Math.round(r.secs) }));
+    sr.toggle(textOf(i), (r) => onHistory({ d: Date.now(), mode: "Learn", label: s.title, pct: r.score.pct, detail: `${r.wpm} wpm`, secs: Math.round(r.secs), skills: s.skills, ...detailOf(r.text, r.score.words) }));
   }
 
   const coachBody = sr.run ? {

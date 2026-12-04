@@ -9,7 +9,8 @@ import { paraWords } from "@/lib/markup";
 import type { Profile } from "@/lib/profile";
 import { speak } from "@/lib/recognizer";
 import { gentleLine } from "@/lib/tone";
-import type { LessonId } from "@/lib/skills";
+import { detailOf } from "@/lib/progress";
+import { LESSON_SKILLS, type LessonId } from "@/lib/skills";
 import { useSpeakRun } from "@/lib/useSpeakRun";
 
 function LinkPicture() {
@@ -146,7 +147,7 @@ export default function LessonView({
   function say(i: number) {
     if (active !== i) sr.reset();
     setActive(i);
-    sr.toggle(text(L.chunks[i]), (r) => onHistory({ d: Date.now(), mode: "Learn", label: L.title, pct: r.score.pct, detail: `${r.wpm} wpm`, secs: Math.round(r.secs) }));
+    sr.toggle(text(L.chunks[i]), (r) => onHistory({ d: Date.now(), mode: "Learn", label: L.title, pct: r.score.pct, detail: `${r.wpm} wpm`, secs: Math.round(r.secs), skills: LESSON_SKILLS[id], ...detailOf(r.text, r.score.words) }));
   }
 
   return (

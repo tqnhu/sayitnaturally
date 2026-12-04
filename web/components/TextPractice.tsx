@@ -8,6 +8,7 @@ import type { HistoryItem } from "@/lib/history";
 import { paraText, plainMarkup, type Markup } from "@/lib/markup";
 import { PRESETS } from "@/lib/presets";
 import { audienceOf, targetLabel, type Profile } from "@/lib/profile";
+import { detailOf } from "@/lib/progress";
 import { speak } from "@/lib/recognizer";
 import { gentleLine } from "@/lib/tone";
 import { useSpeakRun } from "@/lib/useSpeakRun";
@@ -77,7 +78,7 @@ export default function TextPractice({
   }
 
   function toggleMic() {
-    sr.toggle(target, (r) => onHistory({ d: Date.now(), mode: "Free", label, pct: r.score.pct, detail: `${r.wpm} wpm`, secs: Math.round(r.secs) }));
+    sr.toggle(target, (r) => onHistory({ d: Date.now(), mode: "Free", label, pct: r.score.pct, detail: `${r.wpm} wpm`, secs: Math.round(r.secs), ...detailOf(r.text, r.score.words) }));
   }
 
   const run = sr.run;

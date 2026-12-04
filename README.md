@@ -18,7 +18,8 @@ Next.js app, phone first. A welcome and five short questions build a profile tha
   dots for what your attempts show and what you said), ten situations with chat-style lines (for work, study and everyday life, such as a meeting disagreement, a stand-up update, ordering food and asking for directions), and seven lessons of four minutes. Live scoring uses the browser's speech recognition.
 - **Free practice:** record or upload your own reading (prosody meters, pitch line, coaching), or practise the
   ready-made marked-up practice texts and your own text marked up by AI.
-- **Profile:** change any answer, pick a voice, export or delete your data.
+- **Progress:** your week against the daily goal, six-week trends for each skill, the words that got easier or are still tricky (with a short drill), and the full history. Saved only on the device.
+- **Profile:** opens from the avatar in the top bar; change any answer, pick a voice, export or delete your data.
 Audio analysis runs in the browser. Coaching and mark-up of your own text use Google's Gemini API
 (`web/lib/coach.ts` sets the model). A learner can add their own Gemini API key in Profile; the browser then
 calls Gemini directly (`web/lib/ai.ts`) and the key never reaches our server. Without a key the app uses

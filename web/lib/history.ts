@@ -1,3 +1,4 @@
+import type { Skill } from "./skills.ts";
 export type HistoryItem = {
   d: number;
   mode: "Learn" | "Free";
@@ -6,14 +7,20 @@ export type HistoryItem = {
   detail: string; // e.g. "128 wpm" or "range 3.5 st"
   secs?: number; // time spent speaking, for the daily goal
   m?: { range: number; falling: number | null; artic: number; speakShare: number }; // Free practice measurements
+  skills?: Skill[]; // skills this attempt practised, for the skill trends in Progress
+  t?: string; // the text that was said (first 300 characters), for words and then-and-now in Progress
+  miss?: string[]; // words the recogniser did not understand, lower case
 };
+
+/** How many attempts are kept on the device. About 100 bytes each, so this is small. */
+export const HISTORY_MAX = 300;
 
 const KEY = "sayit-history";
 
 export function loadHistory(): HistoryItem[] {
   try {
     const v = JSON.parse(localStorage.getItem(KEY) || "[]");
-    return Array.isArray(v) ? (v as HistoryItem[]).slice(0, 40) : [];
+    return Array.isArray(v) ? (v as HistoryItem[]).slice(0, HISTORY_MAX) : [];
   } catch {
     return [];
   }
@@ -21,7 +28,7 @@ export function loadHistory(): HistoryItem[] {
 
 export function saveHistory(items: HistoryItem[]): void {
   try {
-    localStorage.setItem(KEY, JSON.stringify(items.slice(0, 40)));
+    localStorage.setItem(KEY, JSON.stringify(items.slice(0, HISTORY_MAX)));
   } catch {
     /* ignore */
   }

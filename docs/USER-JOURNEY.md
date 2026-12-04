@@ -27,12 +27,12 @@ everyday life) chooses their situations.
 | 3 | First session | Sees the Learn home: a daily goal ring, a "Next small step" card and situation tiles ranked for them. A student opens "Ask a question in a lecture"; a worker opens a meeting, stand-up or presentation. | Partly built | Only one student situation is finished; no guided "start here" for the very first visit |
 | 4 | Get feedback | Hears the conversation, says their own lines, and gets a words-understood score, marked words and a gentle message. Coaching comes from Gemini, or built-in tips when AI is busy or off. | Built | The score is a speech recogniser's clarity, not a sound-by-sound check; coaching quality is untested with real learners |
 | 5 | Improve | Opens a 4-minute lesson from a skill card, practises chunks, records or uploads a reading in Free practice for rhythm and pitch meters, or reads a ready-made text. | Partly built | Minimal-pair drills, retry with a best score, drills built from their own mistakes |
-| 6 | Keep going | Sees the daily goal ring and recent attempts; can export or delete all data. | Partly built | Progress chart, best score per situation, reminders, sync to a second device (streaks are postponed on purpose) |
+| 6 | Keep going | Sees the daily goal ring, the Progress tab (week, skill trends, words that got easier) and best scores on situation tiles; can export or delete all data. | Mostly built | Situation map, reminders, sync to a second device (streaks are postponed on purpose) |
 
 ## Moments that decide whether they come back
 1. **The first feedback screen** (stage 4): it leads with what went well ("Nice work. One word to revisit.") and uses
    amber, never red, for words to revisit.
-2. **The first visible improvement** (stage 5): needs a best score per line or a progress chart, which do not exist yet.
+2. **The first visible improvement** (stage 5): is now shown by the Progress tab (skill trends, words that got easier, then and now) and best scores on tiles. It needs a few attempts over more than a week before the trends appear.
 3. **The second visit** (stage 6): needs a reason to return, such as a reminder or a visible goal, and a way to measure it.
 
 ## Pain points and where they stand

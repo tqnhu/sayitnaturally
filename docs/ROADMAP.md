@@ -9,7 +9,8 @@ agreed; each gate is evidence, not a deadline. The user journey and pain points 
 - Profile built from five questions, saved only on the device; it configures the app (language, situations, skills, goal).
 - Learn: personalised home, ten situations (meeting disagreement, stand-up update, open a presentation, ask a
   question in a lecture, introduce yourself, explain a delay, group work, order food, small talk, ask for help) and seven 4-minute lessons (linking, key word, one breath per idea, lists, questions, tapped T, small words).
-- Free practice: record or upload for rhythm and pitch meters; ready-made and own-text practice with marked-up scripts.
+- Progress tab: this week against the daily goal, skill trends over six weeks, words that got easier and still tricky (with a word drill), then-and-now for a phrase, and the full history. Navigation is Learn, Practice, Progress; Profile opens from the avatar in the top bar.
+- Free practice (the Practice tab): record or upload for rhythm and pitch meters; ready-made and own-text practice with marked-up scripts.
 - Scoring with the browser's speech recognition; gentle result wording.
 - AI coaching and mark-up with Google Gemini (shared key in `GOOGLE_GENERATIVE_AI_API_KEY`, or the learner's own key),
   several models with time limits, rate limits, and built-in tips when AI is unavailable.
@@ -40,7 +41,8 @@ flowchart TD
 
 ### Phase B: proof and habit
 - [ ] Usage counts that do not track people: sessions, finished situations, return visits.
-- [ ] Progress chart over time and best score per situation or phrase.
+- [x] Progress over time: week view, skill trends, words that got easier, then and now, best score on each situation tile.
+- [ ] A situation map in Progress (idea C in the mock-ups) and a "confident" level.
 - [ ] Reminders through an installable app.
 - [ ] A level question, with beginner and advanced versions of the content.
 - [ ] A guided "start here" for the very first visit.
@@ -65,7 +67,7 @@ Effort is an estimate: S is days, M is a week or two, L is a month or more of fo
 | 1 | Teacher review of all content | The content is hand-written and learners will trust it | S | A reviewer |
 | 1 | Finish the student situations | Students have one playable situation | M each | Teacher review |
 | 1 | Usage counts without tracking people | No evidence yet that anyone comes back | S to M | A privacy decision |
-| 2 | Progress chart, best scores | "Can't tell if I'm improving" is unanswered | M | Nothing |
+| 2 | Situation map and "confident" level | Progress shows skills and words, not coverage | S | A decision on the threshold |
 | 2 | Reminders via an installable app | No-time and motivation pain points | M | Nothing |
 | 2 | Level question and two levels | One level fits nobody well | M | Content work |
 | 2 | Remaining work and everyday situations | Tiles say "Coming soon" | M each | Teacher review |

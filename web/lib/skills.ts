@@ -13,6 +13,11 @@ export const HARD_SKILLS: Record<Hard, Skill[]> = {
   "I freeze or feel nervous": ["Fluency"],
 };
 
+/** The skills each lesson practises, recorded with each attempt for the skill trends. */
+export const LESSON_SKILLS: Record<LessonId, Skill[]> = {
+  link: ["Linking"], key: ["Stress and rhythm", "Intonation"], pause: ["Fluency"], list: ["Intonation"], question: ["Intonation"], tap: ["Sounds"], weak: ["Stress and rhythm"],
+};
+
 export const LESSON_FOR: Record<Skill, LessonId> = {
   "Stress and rhythm": "key",
   Linking: "link",

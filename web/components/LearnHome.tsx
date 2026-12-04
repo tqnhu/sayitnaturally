@@ -3,8 +3,8 @@
 import { useState } from "react";
 import { Flag, SkillIcon } from "@/components/Bits";
 import Illustration from "@/components/Illustration";
-import ProgressCard from "@/components/ProgressCard";
 import { minutesToday, secondsToday, type HistoryItem } from "@/lib/history";
+import { bestBySituation, thisWeek } from "@/lib/progress";
 import type { Profile } from "@/lib/profile";
 import { LESSONS } from "@/lib/lessons";
 import { rankSituations } from "@/lib/situations";
@@ -12,10 +12,10 @@ import { LESSON_FOR, measuredSkills, nextFix, SKILLS, told, type LessonId, type 
 
 
 export default function LearnHome({
-  p, history, greeting, onSituation, onLesson, onProfile,
+  p, history, greeting, onSituation, onLesson, onProgress,
 }: {
   p: Profile; history: HistoryItem[]; greeting: string;
-  onSituation: (id: string) => void; onLesson: (id: LessonId) => void; onProfile: () => void;
+  onSituation: (id: string) => void; onLesson: (id: LessonId) => void; onProgress: () => void;
 }) {
   const [skill, setSkill] = useState<Skill | "">("");
   const { flags, attempts } = measuredSkills(history);
@@ -23,6 +23,8 @@ export default function LearnHome({
   const fix = nextFix(p.hard, flags);
   const lesson = LESSON_FOR[fix.skill];
   const mins = minutesToday(history);
+  const week = thisWeek(history);
+  const best = bestBySituation(history);
   const ring = Math.min(1, secondsToday(history) / (p.mins * 60));
   const tiles = rankSituations(p.use, [...said, ...SKILLS.filter((s) => flags[s])]);
   const evidence =
@@ -33,7 +35,6 @@ export default function LearnHome({
     <div className="stack">
       <div className="greet">
         <div><small>{greeting}</small><h2 style={{ fontSize: "1.3rem" }}>{p.name ? `Hi, ${p.name}` : "Hi there"}</h2></div>
-        <button className="avatar" onClick={onProfile} aria-label="Open profile">{(p.name || "?").charAt(0).toUpperCase()}</button>
       </div>
 
       <div className="card">
@@ -45,6 +46,11 @@ export default function LearnHome({
           <div><strong>{mins} of {p.mins} minutes today</strong><div className="small">Take your time. Small steps add up.</div></div>
         </div>
       </div>
+
+      <button className="strip" onClick={onProgress}>
+        <span><strong>This week:</strong> {week.practised === 0 ? "no practice yet" : `${week.practised} day${week.practised === 1 ? "" : "s"}, ${week.minutes} min`}</span>
+        <b>Progress {"\u203A"}</b>
+      </button>
 
       {p.soon === "A presentation" ? (
         <div className="card soft">
@@ -85,14 +91,12 @@ export default function LearnHome({
               <span className="tb">
                 <strong>{s.title}</strong>
                 <span className="tags">{s.skills.slice(0, 2).map((k) => <span key={k}><SkillIcon skill={k} />{k.split(" ")[0]}</span>)}</span>
-                <small>{s.available ? s.meta : "Coming soon"}</small>
+                <small>{s.available ? s.meta : "Coming soon"}{best.has(s.title) && ` \u00B7 Best ${best.get(s.title)}%`}</small>
               </span>
             </button>
           ))}
         </div>
       </div>
-
-      <ProgressCard items={history} />
     </div>
   );
 }
