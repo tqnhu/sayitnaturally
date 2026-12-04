@@ -110,7 +110,7 @@ export function saveProfile(p: Profile): void {
 /** Removes the profile and all history from this device. */
 export function clearAll(): void {
   try {
-    for (const k of [KEY, LEGACY, "sayit-history", "sayit-anthropic-key"]) localStorage.removeItem(k);
+    for (const k of [KEY, LEGACY, "sayit-history", "sayit-gemini-key", "sayit-anthropic-key"]) localStorage.removeItem(k);
   } catch {
     /* ignore */
   }

@@ -6,7 +6,7 @@ export type Store = {
 
 export type Rule = { name: string; limit: number; windowSec: number; perClient: boolean };
 
-// Limits for the AI routes (/api/coach, /api/markup). Each call costs AI Gateway credits.
+// Limits for the AI routes (/api/coach, /api/markup). Each call uses the shared Gemini API key.
 export const RULES: Rule[] = [
   { name: "minute", limit: 8, windowSec: 60, perClient: true },
   { name: "hour", limit: 40, windowSec: 3600, perClient: true },

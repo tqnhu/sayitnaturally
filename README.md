@@ -18,13 +18,16 @@ Next.js app, phone first. A welcome and five short questions build a profile tha
   dots for what your attempts show and what you said), two finished situations with chat-style lines (a meeting disagreement and a stand-up update), and three
   lessons of four minutes. Live scoring uses the browser's speech recognition.
 - **Free practice:** record or upload your own reading (prosody meters, pitch line, coaching), or practise the
-  ready-made marked-up practice texts and your own text marked up by Claude.
+  ready-made marked-up practice texts and your own text marked up by AI.
 - **Profile:** change any answer, pick a voice, export or delete your data.
-Audio analysis runs in the browser. A learner can add their own Anthropic API key in Profile; coaching and mark-up
-then call Anthropic straight from the browser (`web/lib/ai.ts`), billed to them, and the key never reaches our
-server. Without a key they go through `/api/markup` and `/api/coach` using the
-Vercel AI Gateway (no API key in code; set `AI_GATEWAY_API_KEY` locally), rate limited to 8 requests a minute and
-40 an hour per client, 400 an hour overall (`web/lib/ratelimit*.ts`). The lesson and situation content is fixed,
+Audio analysis runs in the browser. Coaching and mark-up of your own text use Google's Gemini API
+(`web/lib/coach.ts` sets the model). A learner can add their own Gemini API key in Profile; the browser then
+calls Gemini directly (`web/lib/ai.ts`) and the key never reaches our server. Without a key the app uses
+`/api/coach` and `/api/markup` with a shared key in the `GOOGLE_GENERATIVE_AI_API_KEY` environment variable (a
+free key from Google AI Studio; set it in the Vercel project settings, never in code). Those routes are rate
+limited to 8 requests a minute and 40 an hour per client, 400 an hour overall (`web/lib/ratelimit*.ts`). With no
+shared key they answer 503 and the app shows built-in tips (`web/lib/tips.ts`). On Google's free tier, content
+sent to Gemini may be used to improve Google products, so use a paid key if that matters. The lesson and situation content is fixed,
 hand-written and needs teacher review (`web/lib/situations.ts`, `web/components/LessonView.tsx`).
 ```bash
 cd web && npm install

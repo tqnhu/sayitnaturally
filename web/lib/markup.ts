@@ -50,7 +50,7 @@ export function splitStress(w: MWord): [string, string, string] {
   return [w.word.slice(0, i), w.word.slice(i, i + w.stress.length), w.word.slice(i + w.stress.length)];
 }
 
-/** Mark-up without Claude: phrases split at punctuation, tone guessed from the closing mark. */
+/** Mark-up without AI: phrases split at punctuation, tone guessed from the closing mark. */
 export function plainMarkup(text: string): Markup {
   const paras = text
     .split(/\n\s*\n/)

@@ -9,7 +9,7 @@
     "test": "node tests/analysis.test.ts && node tests/learn.test.ts && node tests/ratelimit.test.ts && node tests/voices.test.ts && node tests/profile.test.ts && node tests/tips.test.ts && node tests/aikey.test.ts && node tests/tone.test.ts"
   },
   "dependencies": {
-    "@ai-sdk/anthropic": "^4.0.112",
+    "@ai-sdk/google": "^4.0.132",
     "@vercel/functions": "^3.11.4",
     "ai": "^7.0.181",
     "next": "16.4.6",

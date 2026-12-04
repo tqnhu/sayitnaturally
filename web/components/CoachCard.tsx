@@ -46,7 +46,7 @@ export default function CoachCard({
     } catch (e) {
       const kind = e instanceof AiError ? e.kind : "unavailable";
       fallback(
-        kind === "key" ? "Your Anthropic API key was rejected (check it in Profile), so here are built-in tips instead."
+        kind === "key" ? "Your Gemini API key was rejected (check it in Profile), so here are built-in tips instead."
         : kind === "rate" ? "You are going fast, so here are built-in tips instead. Wait a minute for personalised coaching."
         : "AI coaching is unavailable right now, so here are built-in tips based on your numbers.",
       );

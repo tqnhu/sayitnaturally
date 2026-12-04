@@ -14,7 +14,7 @@ import { useSpeakRun } from "@/lib/useSpeakRun";
 
 const OWN = -1;
 
-/** Longer marked-up texts (the first version of SayIt), plus your own text marked up by Claude. */
+/** Longer marked-up texts (the first version of SayIt), plus your own text marked up by AI. */
 export default function TextPractice({
   p, onHistory,
 }: {
@@ -52,7 +52,7 @@ export default function TextPractice({
     } catch (e) {
       const kind = e instanceof AiError ? e.kind : "unavailable";
       setMarkErr(kind === "rate" ? "You are going fast. Wait a minute, then try again."
-        : kind === "key" ? "Your Anthropic API key was rejected. Check it in Profile."
+        : kind === "key" ? "Your Gemini API key was rejected. Check it in Profile."
         : "Mark-up is unavailable right now. You can still practise with plain phrases.");
     }
     setMarking(false);
@@ -104,7 +104,7 @@ export default function TextPractice({
               <div style={{ marginTop: 12 }}>
                 <textarea value={ownText} onChange={(e) => setOwnText(e.target.value)} maxLength={1500} aria-label="Your own text" placeholder="Paste a short text (up to 1,500 characters)" />
                 <div className="row" style={{ marginTop: 8 }}>
-                  <button className="btn" onClick={markUp} disabled={marking || !ownText.trim()}>{marking ? "Marking up…" : "Mark up with Claude"}</button>
+                  <button className="btn" onClick={markUp} disabled={marking || !ownText.trim()}>{marking ? "Marking up…" : "Mark up with AI"}</button>
                   <button className="btn ghost" onClick={usePlain} disabled={marking || !ownText.trim()}>Use without mark-up</button>
                 </div>
                 {markErr && <p className="err">{markErr}</p>}

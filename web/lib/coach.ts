@@ -1,7 +1,8 @@
 import { z } from "zod";
 import { METERS } from "./analysis.ts";
 
-export const MODEL = "anthropic/claude-sonnet-5.5";
+// Google Gemini model used for coaching and mark-up (a fast, low-cost Flash model with structured output).
+export const MODEL = "gemini-3.8-flash";
 
 const results = z.object({
   dur: z.number(),

@@ -22,7 +22,7 @@ export default function ProfileScreen({
 
   function saveKey() {
     if (!isValidKey(draft)) {
-      setKeyErr("That does not look like an Anthropic API key. It starts with sk-ant-.");
+      setKeyErr("That does not look like a Gemini API key. It starts with AIza.");
       return;
     }
     if (setKey(draft)) {
@@ -85,19 +85,19 @@ export default function ProfileScreen({
       </div>
       <div className="card">
         <strong>AI coaching and mark-up</strong>
-        <span className="small">{saved ? `Using your own Anthropic API key (${maskKey(saved)}). No shared limits.` : "Using SayIt's shared AI, within fair-use limits. You can use your own Anthropic API key instead."}</span>
+        <span className="small">{saved ? `Using your own Gemini API key (${maskKey(saved)}). No shared limits.` : "Using SayIt's shared AI, within fair-use limits. You can use your own Gemini API key instead."}</span>
         {saved ? (
           <button className="btn ghost sm danger" style={{ justifySelf: "start" }} onClick={removeKey}>Remove my key</button>
         ) : (
           <>
-            <label className="sel">Your Anthropic API key (optional)
-              <input type="password" autoComplete="off" spellCheck={false} placeholder="sk-ant-..." value={draft} onChange={(e) => setDraft(e.target.value)} />
+            <label className="sel">Your Gemini API key (optional)
+              <input type="password" autoComplete="off" spellCheck={false} placeholder="AIza..." value={draft} onChange={(e) => setDraft(e.target.value)} />
             </label>
             <button className="btn ghost sm" style={{ justifySelf: "start" }} onClick={saveKey} disabled={!draft.trim()}>Save key</button>
             {keyErr && <span className="err">{keyErr}</span>}
           </>
         )}
-        <small>Your key is saved only in this browser and sent only to Anthropic, never to SayIt&apos;s server. Requests are billed to your Anthropic account. Use a key you can revoke, and remove it on shared devices.</small>
+        <small>Your key is saved only in this browser and sent only to Google&apos;s Gemini API, never to SayIt&apos;s server. Requests use your own Google AI account and its limits, and on a free plan Google may use what you send to improve its products. Use a key you can revoke, and remove it on shared devices.</small>
       </div>
       <div className="card soft">
         <strong>Stored only on this device</strong>
