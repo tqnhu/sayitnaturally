@@ -178,3 +178,7 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; padding-
 .wds { display: flex; flex-wrap: wrap; gap: 8px; } .wd { padding: 3px 12px; border-radius: 999px; font-size: 0.95rem; } .wd.ok { background: var(--goodsoft, #e3f1ea); color: var(--good); } .wd.rev { background: var(--accsoft); color: var(--acc); }
 .cmp { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .cmp > div { display: grid; gap: 2px; padding: 10px; border: 1px solid var(--line); border-radius: 12px; } .cmp .big { font-size: 1.6rem; }
 details.hist summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; cursor: pointer; min-height: 44px; list-style: none; } details.hist summary::-webkit-details-marker { display: none; }
+button.wd { border: 1px solid var(--line); background: transparent; color: var(--ink); min-height: 44px; cursor: pointer; font: inherit; font-size: 0.9rem; }
+button.wd.rev { border-color: var(--acc); background: var(--accsoft); color: var(--acc); }
+.rulecard { border-top: 1px solid var(--line); padding-top: 10px; display: grid; gap: 6px; }
+.pc { margin: 0; } .pc svg { display: block; border-radius: 8px; background: var(--card, transparent); }

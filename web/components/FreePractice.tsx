@@ -166,6 +166,8 @@ function Results({ a, text, s }: { a: Analysis; text: string; s: Profile }) {
         ready
         idleHint=""
         privacy="Sends your measurements and text, never your audio."
+        p={s}
+        pitch={a.st}
       />
     </>
   );

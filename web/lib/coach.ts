@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { METERS } from "./analysis.ts";
+import { RULE_GUIDE, RULE_IDS } from "./rules.ts";
 
 // Google Gemini model used for coaching and mark-up (a fast, low-cost Flash model with structured output).
 export const MODEL = "gemini-3.8-flash"; // the first model tried; see MODELS in gemini.ts for the fallbacks
@@ -37,24 +38,26 @@ export const coachRequest = z
 export type CoachRequest = z.infer<typeof coachRequest>;
 
 export const coachReply = z.object({
-  headline: z.string().describe("One encouraging sentence that names the learner's biggest win."),
-  strengths: z.array(z.string()).max(3),
+  headline: z.string().max(120).describe("At most 12 words: one encouraging sentence that names the one thing to do next."),
+  win: z.string().max(140).describe("One short line about something that went well, or an empty string."),
   fixes: z
     .array(
       z.object({
-        issue: z.string().describe("What to change, in plain words."),
-        why: z.string().describe("Why it makes speech sound less natural, and what natural speakers do."),
-        drill: z.string().describe("One concrete 2-minute exercise using the learner's own text."),
+        rule: z.enum(RULE_IDS).describe("The rule that fits this fix, chosen from the list in the instructions."),
+        why: z.string().max(160).describe("At most 20 words: why it matters, using the learner's own numbers or words."),
+        drill: z.string().max(160).describe("At most 20 words: one 30-second exercise using the learner's own text."),
       }),
     )
-    .max(3),
+    .max(3)
+    .describe("Biggest fix first."),
 });
 export type CoachReply = z.infer<typeof coachReply>;
 
 export const SYSTEM = [
   "You are a warm, precise spoken-English coach for adult learners (students and working professionals).",
-  "Target accent: General American English. Explain WHY, not just what: the learner wants to understand how natural speech works.",
-  "Lead with a genuine win, then at most three fixes ordered by impact. Keep each field short and concrete.",
+  "Target accent: General American English. Be brief: learners remember short advice.",
+  "The headline is at most 12 words. Give at most three fixes, biggest first. Each fix picks ONE rule and adds a why of at most 20 words and a drill of at most 20 words, using the learner's own numbers or words.",
+  `Rules to choose from: ${RULE_GUIDE}.`,
   "You only receive measurements of rhythm and pitch, or a speech recogniser's output, not recordings. Never claim to have heard a specific sound error;",
   "when a word was recognised as a different word you may suggest which sound was probably confused, and say that it is a guess.",
   "Where the learner's first language is known, use it to anticipate likely trouble sounds.",

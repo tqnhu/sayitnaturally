@@ -107,7 +107,7 @@ export default function SituationView({
       </div>
       <p className="small"><span className="s">Blue</span> stressed &middot; <span className="m">underlined</span> main stress &middot; {"‿"} link &middot; the line shows how your voice should move. Your browser&apos;s speech recognition may send audio to its maker&apos;s service.</p>
 
-      <CoachCard body={coachBody} ready={!!sr.run} idleHint="After you say a line, the coach turns the result into specific fixes." button="Get tips" privacy="Sends the text, your score and which words were misheard, never audio." />
+      <CoachCard body={coachBody} ready={!!sr.run} idleHint="After you say a line, the coach turns the result into specific fixes." button="Get tips" privacy="Sends the text, your score and which words were misheard, never audio." p={p} />
 
       <h3>Skills in this situation</h3>
       {s.skills.map((k) => (

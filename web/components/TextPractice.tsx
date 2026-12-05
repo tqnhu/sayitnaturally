@@ -187,7 +187,7 @@ export default function TextPractice({
               </div>
             )}
           </section>
-          <CoachCard body={coachBody} ready={!!run} idleHint="After you speak, the coach turns your result into specific fixes and drills." button="Get tips" privacy="Sends the text, your score and which words were misheard, never audio." />
+          <CoachCard body={coachBody} ready={!!run} idleHint="After you speak, the coach turns your result into specific fixes and drills." button="Get tips" privacy="Sends the text, your score and which words were misheard, never audio." p={p} />
         </div>
       </div>
     </div>

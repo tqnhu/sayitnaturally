@@ -1,6 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
+import { RuleExample } from "@/components/RulePictures";
+import { RULES, ruleOfTheDay, ruleStates } from "@/lib/rules";
+import { loadRules } from "@/lib/rulestore";
 import { Flag, SkillIcon } from "@/components/Bits";
 import Illustration from "@/components/Illustration";
 import { minutesToday, secondsToday, type HistoryItem } from "@/lib/history";
@@ -25,6 +28,8 @@ export default function LearnHome({
   const mins = minutesToday(history);
   const week = thisWeek(history);
   const best = bestBySituation(history);
+  const saved = useMemo(() => loadRules(), []);
+  const day = ruleOfTheDay(ruleStates(history, saved.met, saved.got));
   const ring = Math.min(1, secondsToday(history) / (p.mins * 60));
   const tiles = rankSituations(p.use, [...said, ...SKILLS.filter((s) => flags[s])]);
   const evidence =
@@ -51,6 +56,15 @@ export default function LearnHome({
         <span><strong>This week:</strong> {week.practised === 0 ? "no practice yet" : `${week.practised} day${week.practised === 1 ? "" : "s"}, ${week.minutes} min`}</span>
         <b>Progress {"\u203A"}</b>
       </button>
+
+      {day && (
+        <div className="card">
+          <span className="tag">Rule of the day</span>
+          <strong>{RULES[day.id].name}</strong>
+          <RuleExample id={day.id} p={p} />
+          {RULES[day.id].lesson && <button className="btn sm" style={{ justifySelf: "start" }} onClick={() => onLesson(RULES[day.id].lesson!)}>Practise it</button>}
+        </div>
+      )}
 
       {p.soon === "A presentation" ? (
         <div className="card soft">

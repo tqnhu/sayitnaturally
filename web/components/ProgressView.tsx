@@ -21,6 +21,9 @@ function Spark({ t }: { t: SkillTrend }) {
   );
 }
 
+import { GOT_AFTER, RULES, ruleStates } from "@/lib/rules";
+import { loadRules } from "@/lib/rulestore";
+
 const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? "" : "s"}`;
 
 export default function ProgressView({
@@ -49,6 +52,8 @@ export default function ProgressView({
   const trends = skillTrends(history);
   const words = wordProgress(history);
   const then = bestImprovement(history);
+  const saved = loadRules();
+  const deck = ruleStates(history, saved.met, saved.got);
   const noWords = !words.easier.length && !words.tricky.length && !then;
 
   return (
@@ -121,6 +126,18 @@ export default function ProgressView({
         </section>
       )}
       {noWords && <p className="small">Words you find tricky will appear here after a few more spoken attempts.</p>}
+
+      <section className="card">
+        <h2>My rules</h2>
+        <p className="small">Eight rules of natural speech. A rule is &ldquo;got it&rdquo; after {GOT_AFTER} good uses, or when you mark it.</p>
+        <div className="wds">
+          {deck.map((d) => (
+            <button key={d.id} className={`wd ${d.status === "got" ? "" : d.status === "practising" ? "rev" : "new"}`} onClick={() => onLesson(RULES[d.id].lesson ?? "key")}>
+              {RULES[d.id].name} {d.status === "got" ? "✓" : d.status === "practising" ? `${d.uses}/${GOT_AFTER}` : ""}
+            </button>
+          ))}
+        </div>
+      </section>
 
       <ProgressCard items={history} />
     </div>
