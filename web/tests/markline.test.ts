@@ -1,0 +1,13 @@
+import { markLine } from "../lib/markline.ts";
+import { parsePhrase } from "../lib/markup.ts";
+let bad = 0;
+const ok = (n: string, v: boolean) => { console.log(`${v ? "ok  " : "FAIL"} ${n}`); if (!v) bad++; };
+const ph = [parsePhrase("I'm {not}_sure it's [fair]", "fall")];
+const res = (ks: ("ok" | "sub" | "miss")[]) => ks.map((k, i) => ({ word: String(i), k, heard: [] }));
+ok("mismatched lengths give null", markLine(ph, res(["ok"])) === null);
+ok("all heard gives no rule", markLine(ph, res(["ok", "ok", "ok", "ok", "ok"]))!.rule === null);
+ok("a missed main-stress word gives the key rule", markLine(ph, res(["ok", "miss", "ok", "ok", "ok"]))!.rule === "key");
+const lk = [parsePhrase("Could_I [get]_a {lat}te", "rise")];
+ok("a linked word gives the link rule", markLine(lk, res(["sub", "ok", "ok", "ok", "ok"]))!.rule === "link");
+ok("another word gives the sound rule", markLine(ph, res(["ok", "ok", "ok", "ok", "miss"]))!.rule === "sound");
+process.exit(bad ? 1 : 0);

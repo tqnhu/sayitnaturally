@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import { Contour, Flag, PlayButton, SkillIcon } from "@/components/Bits";
 import CoachCard from "@/components/CoachCard";
+import MarkedCoach from "@/components/MarkedCoach";
 import Illustration from "@/components/Illustration";
 import { PhraseText } from "@/components/PhraseView";
 import type { HistoryItem } from "@/lib/history";
@@ -94,6 +95,7 @@ export default function SituationView({
               {active === i && sr.run && (
                 <div>
                   <div className="score"><div className="big">{sr.run.score.pct}%</div><div><strong>words understood</strong><div className="small">{gentleLine(sr.run.score.pct, sr.run.score.words.filter((w) => w.k !== "ok").length)} About {sr.run.wpm} words per minute.</div></div></div>
+                  <MarkedCoach phrases={l.phrases} results={sr.run.score.words} p={p} />
                   <p style={{ lineHeight: 1.8, marginTop: 6 }}>
                     {sr.run.score.words.map((w, k) => (
                       <span key={k}><span className={`w ${w.k}`} title={w.k === "sub" ? `Heard: ${w.heard.join(" ")}` : w.k === "miss" ? "Not heard" : undefined} onClick={() => w.k !== "ok" && speak(w.word, p.target, 0.75, p.voiceName)}>{w.word}</span>{" "}</span>
