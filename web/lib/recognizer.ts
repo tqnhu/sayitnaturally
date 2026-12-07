@@ -22,6 +22,12 @@ export const recognitionSupported = (): boolean =>
 
 export type RunState = { finals: string[]; partial: string; t0: number; last: number; gaps: number };
 
+// Browsers allow one recognition at a time, and a recognition that is stopped can still fire its end event later.
+// So there is a single live recognition: starting a new one cuts the old one off first (its callbacks are
+// silenced), and waits a moment for the microphone to be released.
+let live: (Rec & { abort?: () => void }) | null = null;
+const RELEASE_MS = 300;
+
 export function startRecognition(
   lang: string,
   onUpdate: (s: RunState) => void,
@@ -29,16 +35,37 @@ export function startRecognition(
 ): { stop: () => void } {
   const w = window as unknown as { SpeechRecognition?: RecCtor; webkitSpeechRecognition?: RecCtor };
   const Ctor = w.SpeechRecognition || w.webkitSpeechRecognition;
+  const s: RunState = { finals: [], partial: "", t0: 0, last: 0, gaps: 0 };
   if (!Ctor) {
-    onEnd({ finals: [], partial: "", t0: 0, last: 0, gaps: 0 }, "unsupported");
+    onEnd(s, "unsupported");
     return { stop() {} };
   }
-  const rec = new Ctor();
+
+  const hadOld = !!live;
+  if (live) {
+    const old = live;
+    live = null;
+    old.onresult = old.onerror = old.onend = null;
+    try {
+      (old.abort ?? old.stop).call(old);
+    } catch {
+      /* already stopped */
+    }
+  }
+
+  const rec: Rec & { abort?: () => void } = new Ctor();
   rec.lang = lang;
   rec.continuous = true;
   rec.interimResults = true;
-  const s: RunState = { finals: [], partial: "", t0: 0, last: 0, gaps: 0 };
   let error: string | null = null;
+  let done = false;
+  let cancelled = false;
+  const finish = () => {
+    if (done) return;
+    done = true;
+    if (live === rec) live = null;
+    onEnd({ ...s, finals: [...s.finals] }, error);
+  };
   rec.onresult = (e) => {
     const now = performance.now();
     if (!s.t0) s.t0 = now;
@@ -56,9 +83,32 @@ export function startRecognition(
   rec.onerror = (e) => {
     error = e.error;
   };
-  rec.onend = () => onEnd({ ...s, finals: [...s.finals] }, error);
-  rec.start();
-  return { stop: () => rec.stop() };
+  rec.onend = finish;
+
+  const begin = () => {
+    if (cancelled) return;
+    live = rec;
+    try {
+      rec.start();
+    } catch {
+      error = "start-failed";
+      finish();
+    }
+  };
+  if (hadOld) setTimeout(begin, RELEASE_MS);
+  else begin();
+
+  return {
+    stop: () => {
+      if (live !== rec) {
+        // Not started yet (waiting for the microphone) or already ended.
+        cancelled = true;
+        finish();
+        return;
+      }
+      rec.stop();
+    },
+  };
 }
 
 export function speak(text: string, lang: string, rate = 1, voiceName = ""): void {
