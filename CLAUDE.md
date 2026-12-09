@@ -4,7 +4,7 @@ A web app that helps non-native speakers learn how natural speech works (stress,
 
 Read these before making changes:
 - `docs/CONTEXT.md`: how the project started, decisions made and why, open questions
-- `docs/ARCHITECTURE.md`: how `app/index.html` works, platform constraints, the analysis algorithm
+- `docs/ARCHITECTURE.md`: the hosted app's voice and API flow, plus how `app/index.html` works, platform constraints, the analysis algorithm
 - `docs/PRONUNCIATION-BASELINE.md`: the user's own measured baseline and marked-up practice script (the first real test data)
 - `docs/USER-JOURNEY.md`: personas, the journey stage by stage, pain points and where they stand
 - `docs/ROADMAP.md`: what is shipped, what to build next, and the gate for each phase

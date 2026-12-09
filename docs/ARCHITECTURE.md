@@ -1,4 +1,98 @@
-# Architecture: `app/index.html`
+# Architecture
+
+Two apps live in this repo. The **hosted web app** in `web/` (Next.js on Vercel) is the live product; its voice and API flow is described first. The original single-file claude.ai artifact, `app/index.html`, is described from "Single-file app" onward.
+
+## Hosted web app: voice and API flow (`web/`)
+
+How a learner's voice is processed, and where APIs are called. A visual version with the same content was
+drawn as a claude.ai artifact (private to the owner). Audio never reaches SayIt's server or Gemini. Only
+measurements, text and misheard words are sent to the coach.
+
+Legend: **B** = runs in the browser, **S** = browser's own speech service (outside SayIt's control), **V** = SayIt server on Vercel.
+
+```mermaid
+flowchart LR
+  subgraph L1["Lane 1: say a line (Learn, Practice text, Word practice)"]
+    direction LR
+    a1["Tap Say it (B)<br/>useSpeakRun.ts"] --> a2["Speech to text (S)<br/>webkitSpeechRecognition"]
+    a2 --> a3["Live words and gaps (B)<br/>recognizer.ts"]
+    a3 --> a4["Score words (B)<br/>score.ts: align, ok/sub/miss"]
+    a4 --> a5["Result and history (B)<br/>localStorage"]
+  end
+  subgraph L2["Lane 2: record or upload (Free practice)"]
+    direction LR
+    b1["MediaRecorder or file (B)"] --> b2["decodeAudioData (B)"]
+    b2 --> b3["Resample 8 kHz mono + 1 kHz band-pass (B)<br/>audio.ts"]
+    b3 --> b4["analyse() (B)<br/>analysis.ts"]
+    b4 --> b5["Meters and pitch line (B)"]
+  end
+  a5 -. "user taps Get coaching" .-> c0
+  b5 -. "user taps Get coaching" .-> c0
+  c0{{"requestCoach (lib/ai.ts)"}}
+  c0 -- "no personal key" --> c1["POST /api/coach (V)"]
+  c0 -- "own key in Profile" --> c3["Gemini, called directly from the browser"]
+  c1 --> c2["Gemini via withFallback (V)"]
+  c2 --> d["CoachCard: headline, win, up to 3 rule tips"]
+  c3 --> d
+  c1 -. "503, 429, 502 or timeout" .-> e["Built-in tips from the same numbers<br/>lib/tips.ts"]
+  e --> d
+```
+
+### Lane 1: live speech (`lib/useSpeakRun.ts`, `lib/recognizer.ts`, `lib/score.ts`)
+1. Tapping "Say it" stops any playing voice (the microphone cannot listen while one plays), cuts off any older recognition, then starts a new one.
+2. The browser's `SpeechRecognition` / `webkitSpeechRecognition` (Chrome, Edge, Safari) returns interim and final text. The browser may send audio to its maker's service; SayIt cannot control that.
+3. Gaps longer than 0.7 s between results are counted as pauses.
+4. `scoreSpeech` cleans both texts (`norm`), lines them up word by word with edit distance (`align`), and marks each target word `ok`, `sub` (heard as another word) or `miss`. It returns percent understood and the words; words per minute comes from the elapsed time.
+5. Results are saved to history in `localStorage`; `markLine` (Learn) lays them over the marked-up line.
+
+**One recognition at a time.** Browsers allow a single live recognition, and a stopped one can fire its end event late. So:
+- `startRecognition` keeps one module-level live recognition; starting a new one detaches the old one's handlers and aborts it, then waits 300 ms for the microphone to free up.
+- `useSpeakRun` keeps a run token and an `on` ref. Only the newest run may update the screen, and a tap reads `on.current` rather than a stale render value (otherwise tapping Say it on another line while one was listening was treated as Stop).
+- If `start()` throws, the run ends with `start-failed` and the user sees "The microphone was busy. Tap Say it to try again."
+
+### Lane 2: recordings (`lib/audio.ts`, `lib/analysis.ts`)
+`getUserMedia` + `MediaRecorder`, or an uploaded .m4a/.mp3/.wav, is decoded with `decodeAudioData`, then rendered twice through `OfflineAudioContext`: mono at 8 kHz, and the same audio through a 1 kHz band-pass (Q 0.6) used to find syllables. `analyse()` is a pure function (also run in Node by the tests): 10 ms frames give pauses and speaking share, 20 ms frames give the pitch track (`Analysis.st`, semitones around the median). Nothing is uploaded. Only this lane has a real pitch track, which the coaching card draws for the "Lift the key word" rule.
+
+### Lane 3: the coach API (`lib/ai.ts`, `app/api/*`, `lib/gemini.ts`)
+The request body holds measurements, the text read and which words were misheard or missed, never audio (`coachRequest` in `lib/coach.ts`).
+
+```mermaid
+sequenceDiagram
+  participant B as Browser
+  participant V as SayIt server (Vercel)
+  participant G as Google Gemini
+  alt No personal key (default)
+    B->>V: POST /api/coach (JSON: numbers, text, heard words)
+    V->>V: key set? (else 503) / rate limit (else 429) / schema valid? (else 400)
+    V->>G: generateText, Output.object(coachReply), models tried in order
+    G-->>V: structured reply
+    V-->>B: 200 JSON (or 502)
+  else Learner's own Gemini key
+    B->>G: same call made directly (key never reaches SayIt)
+    G-->>B: structured reply
+  end
+  B->>B: on any failure show built-in tips (lib/tips.ts)
+```
+
+- **Route checks** (`app/api/coach/route.ts`, `maxDuration = 40`): `GOOGLE_GENERATIVE_AI_API_KEY` present, else 503; `rateLimit`, else 429 with `Retry-After`; `coachRequest.safeParse`, else 400.
+- **Rate limits** (`lib/ratelimit-core.ts`): 8 a minute and 40 an hour per visitor, 400 an hour for everyone. Counts live in Vercel's Runtime Cache with an in-memory fallback; counting is approximate by design.
+- **Model fallback** (`lib/gemini.ts`, `withFallback`): `gemini-3.8-flash`, then `gemini-3.6-flash`, then `gemini-3.1-flash-lite`; 12 s per model, 28 s overall. A rejected key stops at once, since every model would fail the same way. Low thinking level keeps replies fast.
+- **Reply** (`coachReply`): `headline` (max 12 words), `win`, and at most 3 `fixes`, each `{ rule, why, drill }` where `rule` is one of the nine ids in `lib/rules.ts`. The prompt includes `RULE_GUIDE` so the model chooses from a fixed, teacher-reviewable list.
+- **`/api/markup`** (mark up the learner's own text) follows the same two routes, rate limit and fallback, with 20 s per model and 36 s overall, and text capped at 1,500 characters.
+- **Failure handling** (`components/CoachCard.tsx`): a rejected key, a 429, or any other failure shows built-in tips worked out from the same numbers, so there is always a result.
+- The voices ("Hear it", "Slow") use the device's `speechSynthesis`. No API call is made.
+
+### Who sees what
+| Data | Browser | Browser's speech service | SayIt server | Gemini |
+|---|---|---|---|---|
+| Microphone audio, live speech | yes | may receive it | no | no |
+| Recorded or uploaded file | analysed here | no | no | no |
+| Pitch, pause and speed numbers | yes | no | only on "Get coaching" | same |
+| Practice text, misheard words | yes | no | only on "Get coaching" | same |
+| Learner's own Gemini key | saved in `localStorage` | no | never | sent by the browser |
+| History, profile, rules | `localStorage` only | no | no | no |
+
+## Single-file app: `app/index.html`
 
 One file: `<style>`, markup, then one script block wrapped in `{ ... }`. No libraries, no build step.
 
