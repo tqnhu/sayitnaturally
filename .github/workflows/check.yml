@@ -27,5 +27,6 @@ jobs:
           cache-dependency-path: web/package-lock.json
       - run: npm ci
       - run: npm run lint
+      - run: npx next typegen # route types such as LayoutProps are generated, not committed
       - run: npx tsc --noEmit
       - run: npm test
