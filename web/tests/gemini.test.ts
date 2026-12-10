@@ -1,6 +1,10 @@
 import { isKeyError, withFallback } from "../lib/gemini.ts";
 import { AiError } from "../lib/aierror.ts";
 
+// AbortSignal.timeout timers do not keep Node alive, so on a quiet machine (CI) the process would exit while a
+// test is still waiting for its time limit. This timer keeps it running; process.exit at the end stops it.
+setInterval(() => {}, 1000);
+
 let bad = 0;
 const ok = (n: string, v: boolean) => {
   console.log(`${v ? "ok  " : "FAIL"} ${n}`);
