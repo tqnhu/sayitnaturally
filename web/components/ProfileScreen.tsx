@@ -6,6 +6,15 @@ import { speak, voicesFor } from "@/lib/recognizer";
 import { targetLabel, type Profile } from "@/lib/profile";
 import type { HistoryItem } from "@/lib/history";
 
+function Row({ label, value, step, onEdit }: { label: string; value: string; step: number; onEdit: (step: number) => void }) {
+  return (
+    <div className="prow">
+      <div><strong>{label}</strong><small>{value || "Not set"}</small></div>
+      <button className="link" onClick={() => onEdit(step)}>Change</button>
+    </div>
+  );
+}
+
 export default function ProfileScreen({
   p, history, onChange, onEdit, onReset,
 }: {
@@ -55,22 +64,15 @@ export default function ProfileScreen({
     URL.revokeObjectURL(url);
   }
 
-  const Row = ({ label, value, step }: { label: string; value: string; step: number }) => (
-    <div className="prow">
-      <div><strong>{label}</strong><small>{value || "Not set"}</small></div>
-      <button className="link" onClick={() => onEdit(step)}>Change</button>
-    </div>
-  );
-
   return (
     <div className="screen-body">
       <h1 style={{ fontSize: "1.5rem" }}>Profile</h1>
       <div className="card">
-        <Row label="Language" value={`${targetLabel(p.target)}${p.native ? `, from ${p.native}` : ""}`} step={1} />
-        <Row label="Where you need English" value={p.use.join(", ")} step={2} />
-        <Row label="What feels hardest" value={p.hard.join(", ")} step={3} />
-        <Row label="Daily goal" value={`${p.mins} minutes`} step={4} />
-        <Row label="Coming up" value={p.soon} step={5} />
+        <Row onEdit={onEdit} label="Language" value={`${targetLabel(p.target)}${p.native ? `, from ${p.native}` : ""}`} step={1} />
+        <Row onEdit={onEdit} label="Where you need English" value={p.use.join(", ")} step={2} />
+        <Row onEdit={onEdit} label="What feels hardest" value={p.hard.join(", ")} step={3} />
+        <Row onEdit={onEdit} label="Daily goal" value={`${p.mins} minutes`} step={4} />
+        <Row onEdit={onEdit} label="Coming up" value={p.soon} step={5} />
         <div className="prow"><div><strong>Name</strong><small>{p.name || "Not set"}</small></div><button className="link" onClick={() => onEdit(5)}>Change</button></div>
       </div>
       <div className="card">

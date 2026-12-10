@@ -35,6 +35,9 @@ node tests/analysis_harness.js app/index.html /tmp/a.wav
 # Syntax-check the app's script
 node -e "const s=require('fs').readFileSync('app/index.html','utf8');const m=[...s.matchAll(/<script>([\s\S]*?)<\/script>/g)];require('fs').writeFileSync('/tmp/app.js',m[m.length-1][1])" && node --check /tmp/app.js
 
+# Hosted app (web/): lint, types, tests
+cd web && npm run lint && npx tsc --noEmit && npm test
+
 # Original Python analysis
 python3 tools/analyze_recording.py recording.m4a
 ```

@@ -197,7 +197,7 @@ export default function LessonView({
         )}
         {step === 1 && id === "list" && (
           <>
-            <h3>Your voice says "more is coming", then "I am done"</h3>
+            <h3>Your voice says &ldquo;more is coming&rdquo;, then &ldquo;I am done&rdquo;</h3>
             <p>In a list, the voice rises on each item to tell the listener more is coming, and falls on the last item to say the list is finished. Falling on every item sounds like separate statements, and rising on the last one leaves people waiting.</p>
             <table><thead><tr><th>List</th><th>Voice</th></tr></thead><tbody>
               <tr><td>pens, paper and a laptop</td><td>rise, rise, fall</td></tr><tr><td>what happened, why it matters, and what we do next</td><td>rise, rise, fall</td></tr>

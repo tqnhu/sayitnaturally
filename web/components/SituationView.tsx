@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { Contour, Flag, PlayButton, SkillIcon } from "@/components/Bits";
 import CoachCard from "@/components/CoachCard";
 import MarkedCoach from "@/components/MarkedCoach";
@@ -29,8 +29,6 @@ export default function SituationView({
   const [active, setActive] = useState(-1);
   const [playing, setPlaying] = useState(false);
   const sr = useSpeakRun(p.target);
-  const lastRun = useRef<typeof sr.run>(null);
-  lastRun.current = sr.run;
 
   const textOf = (i: number) => {
     const l = lines[i];

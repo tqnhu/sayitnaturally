@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "test": "node tests/analysis.test.ts && node tests/learn.test.ts && node tests/ratelimit.test.ts && node tests/voices.test.ts && node tests/profile.test.ts && node tests/tips.test.ts && node tests/aikey.test.ts && node tests/tone.test.ts && node tests/gemini.test.ts && node tests/situations.test.ts && node tests/progress.test.ts && node tests/rules.test.ts && node tests/markline.test.ts"
+    "test": "node tests/analysis.test.ts && node tests/learn.test.ts && node tests/ratelimit.test.ts && node tests/voices.test.ts && node tests/profile.test.ts && node tests/tips.test.ts && node tests/aikey.test.ts && node tests/tone.test.ts && node tests/gemini.test.ts && node tests/situations.test.ts && node tests/progress.test.ts && node tests/rules.test.ts && node tests/markline.test.ts",
+    "lint": "eslint . --max-warnings 0"
   },
   "dependencies": {
     "@ai-sdk/google": "^4.0.132",
@@ -21,6 +22,8 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.4.6",
     "typescript": "^5"
   }
 }

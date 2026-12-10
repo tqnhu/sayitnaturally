@@ -7,7 +7,6 @@ const ok = (name: string, v: boolean) => {
   if (!v) bad++;
 };
 
-const DAY = 864e5;
 const now = new Date(2026, 11, 4, 15, 0).getTime(); // Friday 4 December 2026
 const at = (daysAgo: number, hour = 10) => new Date(2026, 11, 4 - daysAgo, hour).getTime();
 const L = (d: number, pct: number, extra: Partial<HistoryItem> = {}): HistoryItem => ({ d, mode: "Learn", label: "Ask for help or directions", pct, detail: "", secs: 120, ...extra });
